@@ -1,0 +1,230 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Mail, Phone, Globe, Send, CheckCircle2 } from 'lucide-react'
+import SEO from '../components/SEO'
+import AnimatedBackground from '../components/AnimatedBackground'
+import GlassCard from '../components/GlassCard'
+import GradientButton from '../components/GradientButton'
+
+const contactDetails = [
+  { icon: Mail, label: 'Email', value: 'nafeesaa442@gmail.com', href: 'mailto:nafeesaa442@gmail.com' },
+  { icon: Phone, label: 'Phone', value: '+91 8770940656', href: 'tel:+918770940656' },
+  { icon: Globe, label: 'Website', value: 'fluxiqdata.com', href: 'https://fluxiqdata.com' },
+]
+
+export default function Contact() {
+  const [form, setForm] = useState({ name: '', email: '', service: '', message: '' })
+  const [status, setStatus] = useState('idle')
+
+  const handleChange = (e) => {
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    setStatus('sending')
+    // Replace with your form endpoint (Formspree, n8n webhook, etc.)
+    setTimeout(() => {
+      setStatus('sent')
+    }, 900)
+  }
+
+  return (
+    <>
+      <SEO
+        title="Contact Us"
+        description="Get in touch with FluxIQ Data for AI automation, web scraping, and data extraction projects. Book a free consultation today."
+        path="/contact"
+      />
+
+      <section className="relative overflow-hidden pt-40 pb-16">
+        <AnimatedBackground />
+        <div className="relative mx-auto max-w-4xl px-6 text-center">
+          <motion.span
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-300"
+          >
+            Get In Touch
+          </motion.span>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="mt-6 font-display text-4xl font-bold leading-tight text-white sm:text-5xl"
+          >
+            Let&apos;s talk about your <span className="text-gradient">automation project</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="mt-6 text-base leading-relaxed text-slate-400 sm:text-lg"
+          >
+            Tell us a bit about what you need, and we&apos;ll get back to you
+            with next steps, usually within one business day.
+          </motion.p>
+        </div>
+      </section>
+
+      <section className="relative pb-28">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 lg:grid-cols-5">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-2"
+          >
+            <GlassCard hover={false} className="h-full">
+              <h3 className="font-display text-xl font-semibold text-white">Contact Information</h3>
+              <p className="mt-2 text-sm text-slate-400">
+                Reach out directly, or use the form and we&apos;ll respond by email.
+              </p>
+              <ul className="mt-8 space-y-6">
+                {contactDetails.map(({ icon: Icon, label, value, href }) => (
+                  <li key={label} className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-300">
+                      <Icon size={18} />
+                    </div>
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-slate-500">{label}</p>
+                      <a href={href} className="text-sm font-medium text-slate-200 hover:text-sky-300">
+                        {value}
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-10 rounded-2xl border border-white/5 bg-white/[0.02] p-5">
+                <p className="text-sm font-medium text-slate-200">FluxIQ Data</p>
+                <p className="mt-1 text-sm text-slate-400">
+                  AI &amp; Data Automation Agency serving startups and
+                  enterprises across the US, UK, and beyond.
+                </p>
+              </div>
+            </GlassCard>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-3"
+          >
+            <GlassCard hover={false}>
+              {status === 'sent' ? (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <CheckCircle2 className="text-sky-400" size={48} />
+                  <h3 className="mt-5 font-display text-xl font-semibold text-white">
+                    Message sent
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm text-slate-400">
+                    Thanks for reaching out. We&apos;ll get back to you at{' '}
+                    {form.email || 'your email'} shortly.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setForm({ name: '', email: '', service: '', message: '' })
+                      setStatus('idle')
+                    }}
+                    className="mt-6 text-sm font-semibold text-sky-300 hover:text-sky-200"
+                  >
+                    Send another message
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="sm:col-span-1">
+                    <label htmlFor="name" className="mb-2 block text-xs font-medium uppercase tracking-widest text-slate-400">
+                      Full Name
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="Jane Doe"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-sky-400/50 focus:bg-white/[0.05]"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-1">
+                    <label htmlFor="email" className="mb-2 block text-xs font-medium uppercase tracking-widest text-slate-400">
+                      Email Address
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="jane@company.com"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-sky-400/50 focus:bg-white/[0.05]"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label htmlFor="service" className="mb-2 block text-xs font-medium uppercase tracking-widest text-slate-400">
+                      Service Interested In
+                    </label>
+                    <select
+                      id="service"
+                      name="service"
+                      value={form.service}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition focus:border-sky-400/50 focus:bg-white/[0.05]"
+                    >
+                      <option value="" className="bg-[#0b1024]">Select a service</option>
+                      <option className="bg-[#0b1024]">AI Automation</option>
+                      <option className="bg-[#0b1024]">Web Scraping</option>
+                      <option className="bg-[#0b1024]">Data Extraction</option>
+                      <option className="bg-[#0b1024]">Lead Generation</option>
+                      <option className="bg-[#0b1024]">API Integration</option>
+                      <option className="bg-[#0b1024]">Data Cleaning</option>
+                      <option className="bg-[#0b1024]">OCR & PDF Processing</option>
+                      <option className="bg-[#0b1024]">Python / n8n Automation</option>
+                      <option className="bg-[#0b1024]">Something else</option>
+                    </select>
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label htmlFor="message" className="mb-2 block text-xs font-medium uppercase tracking-widest text-slate-400">
+                      Project Details
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={5}
+                      value={form.message}
+                      onChange={handleChange}
+                      placeholder="Tell us what you're looking to automate..."
+                      className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-sky-400/50 focus:bg-white/[0.05]"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <GradientButton
+                      type="submit"
+                      icon={Send}
+                      className="w-full sm:w-auto"
+                      onClick={undefined}
+                    >
+                      {status === 'sending' ? 'Sending...' : 'Send Message'}
+                    </GradientButton>
+                  </div>
+                </form>
+              )}
+            </GlassCard>
+          </motion.div>
+        </div>
+      </section>
+    </>
+  )
+}
