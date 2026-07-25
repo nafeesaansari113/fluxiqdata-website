@@ -8,8 +8,11 @@ import ServiceCard from '../components/ServiceCard'
 import ProjectCard from '../components/ProjectCard'
 import TechBadge from '../components/TechBadge'
 import TestimonialCard from '../components/TestimonialCard'
+import ServiceDashboard from '../components/ServiceDashboard'
 import useCountUp from '../hooks/useCountUp'
 import { services } from '../data/services'
+import { dataSolutions } from '../data/dataSolutions'
+import { dashboardSamples } from '../data/dashboardSamples'
 import { projects } from '../data/projects'
 import { techStack } from '../data/techStack'
 import { testimonials } from '../data/testimonials'
@@ -181,6 +184,47 @@ export default function Home() {
               View All Services
             </GradientButton>
           </div>
+        </div>
+      </section>
+
+      {/* DATA INTELLIGENCE SOLUTIONS PREVIEW */}
+      <section className="relative py-28">
+        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
+        <div className="relative mx-auto max-w-7xl px-6">
+          <SectionHeading
+            eyebrow="Data Intelligence Solutions"
+            title="Ongoing intelligence platforms, not just one-off scripts"
+            description="From competitor monitoring to government data to marketplace analytics, we build platforms that keep delivering fresh data every day."
+          />
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {dataSolutions.slice(0, 3).map((s) => (
+              <div key={s.title} className="glass flex h-full flex-col rounded-3xl p-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-300">
+                  <s.icon size={22} />
+                </div>
+                <h3 className="mt-5 font-display text-lg font-semibold text-white">{s.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{s.tagline}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 flex justify-center">
+            <GradientButton to="/services" variant="secondary" icon={ArrowRight}>
+              Explore All Solutions
+            </GradientButton>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6 }}
+            className="mt-20"
+          >
+            <p className="mb-6 text-center text-xs text-slate-500">
+              Illustrative sample — shows the data format delivered to clients for each platform.
+            </p>
+            <ServiceDashboard items={dashboardSamples} />
+          </motion.div>
         </div>
       </section>
 

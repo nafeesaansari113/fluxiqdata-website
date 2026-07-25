@@ -4,9 +4,11 @@ import SEO from '../components/SEO'
 import AnimatedBackground from '../components/AnimatedBackground'
 import SectionHeading from '../components/SectionHeading'
 import ServiceCard from '../components/ServiceCard'
+import DataSolutionCard from '../components/DataSolutionCard'
 import GradientButton from '../components/GradientButton'
 import TechBadge from '../components/TechBadge'
 import { services } from '../data/services'
+import { dataSolutions } from '../data/dataSolutions'
 import { techStack } from '../data/techStack'
 
 export default function Services() {
@@ -14,7 +16,7 @@ export default function Services() {
     <>
       <SEO
         title="Services"
-        description="AI automation, web scraping, data extraction, lead generation, API integration, data cleaning, OCR & PDF processing, Python and n8n automation."
+        description="AI automation, web scraping, data extraction, lead generation, API integration, data cleaning, OCR & PDF processing, competitor intelligence, government data intelligence, real estate intelligence, and product data infrastructure."
         path="/services"
       />
 
@@ -53,6 +55,21 @@ export default function Services() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <ServiceCard key={s.title} {...s} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative py-8">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeading
+            eyebrow="Data Intelligence Solutions"
+            title="Purpose-built platforms for high-value data problems"
+            description="Beyond one-off automation, we build and run ongoing intelligence platforms that keep delivering fresh, structured data every single day."
+          />
+          <div className="mt-16 flex flex-col gap-8">
+            {dataSolutions.map((s, i) => (
+              <DataSolutionCard key={s.title} {...s} index={i} />
             ))}
           </div>
         </div>

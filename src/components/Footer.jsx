@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FaLinkedin, FaTwitter, FaGithub, FaInstagram } from 'react-icons/fa'
-import { Mail, Phone, Globe } from 'lucide-react'
+import { Mail, Globe } from 'lucide-react'
 
 const quickLinks = [
   { to: '/', label: 'Home' },
@@ -96,14 +96,8 @@ export default function Footer() {
             <ul className="mt-5 space-y-4">
               <li className="flex items-start gap-3 text-sm text-slate-400">
                 <Mail size={16} className="mt-0.5 shrink-0 text-sky-400" />
-                <a href="mailto:nafeesaa442@gmail.com" className="hover:text-sky-300">
-                  nafeesaa442@gmail.com
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-slate-400">
-                <Phone size={16} className="mt-0.5 shrink-0 text-sky-400" />
-                <a href="tel:+918770940656" className="hover:text-sky-300">
-                  +91 8770940656
+                <a href="mailto:gribblerebecca006@gmail.com" className="hover:text-sky-300">
+                  gribblerebecca006@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-slate-400">

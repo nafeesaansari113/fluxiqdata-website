@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Target, Eye, HeartHandshake, ArrowRight } from 'lucide-react'
+import { Target, Eye, HeartHandshake, ArrowRight, Mail } from 'lucide-react'
 import SEO from '../components/SEO'
 import AnimatedBackground from '../components/AnimatedBackground'
 import SectionHeading from '../components/SectionHeading'
@@ -120,6 +120,42 @@ export default function About() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="relative py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <SectionHeading eyebrow="Leadership" title="Meet the founder" />
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6 }}
+            className="mt-14"
+          >
+            <GlassCard hover={false} className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
+              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-sky-400 to-indigo-500 font-display text-3xl font-bold text-[#050816]">
+                RG
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-semibold text-white">Rebecca Gribble</h3>
+                <p className="mt-1 text-sm font-medium uppercase tracking-widest text-sky-300">Founder</p>
+                <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                  Rebecca founded FluxIQ Data to help businesses turn scattered,
+                  manual data work into reliable automation and intelligence
+                  systems, leading the company&apos;s product direction and client
+                  delivery.
+                </p>
+                <a
+                  href="mailto:gribblerebecca006@gmail.com"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-sky-300 hover:text-sky-200"
+                >
+                  <Mail size={16} />
+                  gribblerebecca006@gmail.com
+                </a>
+              </div>
+            </GlassCard>
+          </motion.div>
         </div>
       </section>
 

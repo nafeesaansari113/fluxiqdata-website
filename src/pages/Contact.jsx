@@ -1,32 +1,45 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Phone, Globe, Send, CheckCircle2 } from 'lucide-react'
+import { Mail, Globe, Send, CheckCircle2, AlertCircle } from 'lucide-react'
 import SEO from '../components/SEO'
 import AnimatedBackground from '../components/AnimatedBackground'
 import GlassCard from '../components/GlassCard'
 import GradientButton from '../components/GradientButton'
 
 const contactDetails = [
-  { icon: Mail, label: 'Email', value: 'nafeesaa442@gmail.com', href: 'mailto:nafeesaa442@gmail.com' },
-  { icon: Phone, label: 'Phone', value: '+91 8770940656', href: 'tel:+918770940656' },
+  { icon: Mail, label: 'Email', value: 'gribblerebecca006@gmail.com', href: 'mailto:gribblerebecca006@gmail.com' },
   { icon: Globe, label: 'Website', value: 'fluxiqdata.com', href: 'https://fluxiqdata.com' },
 ]
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', service: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', service: '', message: '', company_website: '' })
   const [status, setStatus] = useState('idle')
+  const [errorMsg, setErrorMsg] = useState('')
 
   const handleChange = (e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('sending')
-    // Replace with your form endpoint (Formspree, n8n webhook, etc.)
-    setTimeout(() => {
-      setStatus('sent')
-    }, 900)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok) {
+        setStatus('sent')
+      } else {
+        setErrorMsg(data.error || 'Something went wrong sending your message.')
+        setStatus('error')
+      }
+    } catch {
+      setErrorMsg('Something went wrong sending your message.')
+      setStatus('error')
+    }
   }
 
   return (
@@ -127,7 +140,7 @@ export default function Contact() {
                   </p>
                   <button
                     onClick={() => {
-                      setForm({ name: '', email: '', service: '', message: '' })
+                      setForm({ name: '', email: '', service: '', message: '', company_website: '' })
                       setStatus('idle')
                     }}
                     className="mt-6 text-sm font-semibold text-sky-300 hover:text-sky-200"
@@ -137,6 +150,23 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  {/* Honeypot: hidden from real users via CSS, bots that auto-fill trip this */}
+                  <input
+                    type="text"
+                    name="company_website"
+                    value={form.company_website}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                    aria-hidden="true"
+                  />
+                  {status === 'error' && (
+                    <div className="sm:col-span-2 flex items-start gap-3 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">
+                      <AlertCircle size={18} className="mt-0.5 shrink-0" />
+                      <span>{errorMsg} You can also email us directly at gribblerebecca006@gmail.com.</span>
+                    </div>
+                  )}
                   <div className="sm:col-span-1">
                     <label htmlFor="name" className="mb-2 block text-xs font-medium uppercase tracking-widest text-slate-400">
                       Full Name
