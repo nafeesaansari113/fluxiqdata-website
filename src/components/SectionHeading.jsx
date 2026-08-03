@@ -11,15 +11,15 @@ export default function SectionHeading({ eyebrow, title, description, align = 'c
       className={`flex max-w-2xl flex-col gap-4 ${alignment}`}
     >
       {eyebrow && (
-        <span className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-300">
+        <span className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-600">
           {eyebrow}
         </span>
       )}
-      <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
+      <h2 className="font-display text-3xl font-semibold leading-tight text-slate-900 sm:text-4xl md:text-5xl">
         {title}
       </h2>
       {description && (
-        <p className="text-base leading-relaxed text-slate-400 sm:text-lg">{description}</p>
+        <p className="text-base leading-relaxed text-slate-600 sm:text-lg">{description}</p>
       )}
     </motion.div>
   )

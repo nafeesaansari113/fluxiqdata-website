@@ -28,7 +28,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/5 bg-[#04060f]">
+    <footer className="relative border-t border-slate-200 bg-slate-50">
       <div className="pointer-events-none absolute inset-0 grid-bg opacity-40" />
       <div className="relative mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -39,7 +39,7 @@ export default function Footer() {
               </span>
               Flux<span className="text-gradient">IQ</span> Data
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600">
               Transforming raw data into intelligent, automated business
               solutions for startups and enterprises worldwide.
             </p>
@@ -51,7 +51,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full glass text-slate-300 transition hover:text-sky-300 hover:border-sky-400/40"
+                  className="flex h-9 w-9 items-center justify-center rounded-full glass text-slate-600 transition hover:text-sky-600 hover:border-sky-400/40"
                 >
                   <Icon size={15} />
                 </a>
@@ -60,13 +60,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
+            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-900">
               Quick Links
             </h4>
             <ul className="mt-5 space-y-3">
               {quickLinks.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-sm text-slate-400 transition hover:text-sky-300">
+                  <Link to={l.to} className="text-sm text-slate-600 transition hover:text-sky-600">
                     {l.label}
                   </Link>
                 </li>
@@ -75,13 +75,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
+            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-900">
               Services
             </h4>
             <ul className="mt-5 space-y-3">
               {services.map((s) => (
                 <li key={s}>
-                  <Link to="/services" className="text-sm text-slate-400 transition hover:text-sky-300">
+                  <Link to="/services" className="text-sm text-slate-600 transition hover:text-sky-600">
                     {s}
                   </Link>
                 </li>
@@ -90,19 +90,19 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-200">
+            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-900">
               Contact
             </h4>
             <ul className="mt-5 space-y-4">
-              <li className="flex items-start gap-3 text-sm text-slate-400">
+              <li className="flex items-start gap-3 text-sm text-slate-600">
                 <Mail size={16} className="mt-0.5 shrink-0 text-sky-400" />
-                <a href="mailto:gribblerebecca006@gmail.com" className="hover:text-sky-300">
+                <a href="mailto:gribblerebecca006@gmail.com" className="hover:text-sky-600">
                   gribblerebecca006@gmail.com
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-sm text-slate-400">
+              <li className="flex items-start gap-3 text-sm text-slate-600">
                 <Globe size={16} className="mt-0.5 shrink-0 text-sky-400" />
-                <a href="https://fluxiqdata.com" className="hover:text-sky-300">
+                <a href="https://fluxiqdata.com" className="hover:text-sky-600">
                   fluxiqdata.com
                 </a>
               </li>
@@ -110,11 +110,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} FluxIQ Data. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-slate-300">Privacy Policy</a>
-            <a href="#" className="hover:text-slate-300">Terms of Service</a>
+            <a href="#" className="hover:text-slate-600">Privacy Policy</a>
+            <a href="#" className="hover:text-slate-600">Terms of Service</a>
           </div>
         </div>
       </div>

@@ -30,13 +30,13 @@ function WhyUsStat({ icon: Icon, value, suffix, label, format }) {
   const { ref, value: current } = useCountUp(value)
   return (
     <div ref={ref} className="glass flex flex-col items-center gap-3 rounded-3xl p-8 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-300">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-600">
         <Icon size={22} />
       </div>
       <p className="font-display text-3xl font-bold text-gradient sm:text-4xl">
         {format ? format(current) : `${current}${suffix}`}
       </p>
-      <p className="text-sm text-slate-400">{label}</p>
+      <p className="text-sm text-slate-600">{label}</p>
     </div>
   )
 }
@@ -58,7 +58,7 @@ export default function Home() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-300"
+            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-600"
           >
             AI &amp; Data Automation Agency
           </motion.span>
@@ -67,7 +67,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-7 font-display text-4xl font-bold leading-[1.1] text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            className="mt-7 font-display text-4xl font-bold leading-[1.1] text-slate-900 sm:text-5xl md:text-6xl lg:text-7xl"
           >
             Transforming Data Into
             <br />
@@ -78,7 +78,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-7 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg"
+            className="mt-7 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
           >
             We help startups and enterprises automate data extraction, AI
             workflows, web scraping, API integration, lead generation, and
@@ -124,13 +124,13 @@ export default function Home() {
               viewport={{ once: true, margin: '-100px' }}
               transition={{ duration: 0.7 }}
             >
-              <span className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-300">
+              <span className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-600">
                 Who We Are
               </span>
-              <h2 className="mt-6 font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
+              <h2 className="mt-6 font-display text-3xl font-semibold leading-tight text-slate-900 sm:text-4xl">
                 A specialist automation partner, not a generic agency
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-400">
+              <p className="mt-5 text-base leading-relaxed text-slate-600">
                 FluxIQ Data designs and builds AI automation, web scraping,
                 data extraction, API integration, lead generation, OCR and PDF
                 extraction, data cleaning, and business automation systems
@@ -156,7 +156,7 @@ export default function Home() {
               ].map((item) => (
                 <div
                   key={item}
-                  className="glass rounded-2xl px-5 py-6 text-center text-sm font-medium text-slate-200 transition hover:-translate-y-1 hover:border-sky-400/30"
+                  className="glass rounded-2xl px-5 py-6 text-center text-sm font-medium text-slate-900 transition hover:-translate-y-1 hover:border-sky-400/30"
                 >
                   {item}
                 </div>
@@ -199,11 +199,11 @@ export default function Home() {
           <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
             {dataSolutions.slice(0, 3).map((s) => (
               <div key={s.title} className="glass flex h-full flex-col rounded-3xl p-7">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-300">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-600">
                   <s.icon size={22} />
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-white">{s.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{s.tagline}</p>
+                <h3 className="mt-5 font-display text-lg font-semibold text-slate-900">{s.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{s.tagline}</p>
               </div>
             ))}
           </div>
@@ -294,10 +294,10 @@ export default function Home() {
         <div className="mx-auto max-w-4xl px-6">
           <div className="glass relative overflow-hidden rounded-[2.5rem] px-8 py-16 text-center sm:px-16">
             <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-500/30 blur-3xl" />
-            <h2 className="relative font-display text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="relative font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
               Ready to automate the work slowing your team down?
             </h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-slate-400">
+            <p className="relative mx-auto mt-4 max-w-xl text-slate-600">
               Book a free consultation and get a sample delivery before you commit to anything.
             </p>
             <div className="relative mt-8 flex flex-col justify-center gap-4 sm:flex-row">

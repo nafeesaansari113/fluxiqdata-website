@@ -42,7 +42,7 @@ export default function Navbar() {
             F
           </span>
           Flux<span className="text-gradient">IQ</span>
-          <span className="ml-1 hidden text-slate-400 font-body text-sm font-normal sm:inline">Data</span>
+          <span className="ml-1 hidden text-slate-600 font-body text-sm font-normal sm:inline">Data</span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -52,7 +52,7 @@ export default function Navbar() {
               to={link.to}
               className={({ isActive }) =>
                 `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  isActive ? 'text-white' : 'text-slate-400 hover:text-white'
+                  isActive ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'
                 }`
               }
             >
@@ -71,7 +71,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="text-slate-200 md:hidden"
+          className="text-slate-900 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
         >
@@ -95,7 +95,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     `rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                      isActive ? 'bg-white/5 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                      isActive ? 'bg-slate-900/5 text-slate-900' : 'text-slate-600 hover:bg-slate-900/5 hover:text-slate-900'
                     }`
                   }
                 >

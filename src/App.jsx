@@ -29,7 +29,7 @@ function App() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-bg text-slate-100 selection:bg-sky-500/30">
+    <div className="relative min-h-screen bg-bg text-slate-900 selection:bg-sky-500/30">
       <AnimatePresence>{loading && <Loader key="loader" />}</AnimatePresence>
       <ScrollProgressBar />
       <ScrollToTop />

@@ -26,7 +26,7 @@ export default function Services() {
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-300"
+            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-600"
           >
             Our Services
           </motion.span>
@@ -34,7 +34,7 @@ export default function Services() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="mt-6 font-display text-4xl font-bold leading-tight text-white sm:text-5xl"
+            className="mt-6 font-display text-4xl font-bold leading-tight text-slate-900 sm:text-5xl"
           >
             Everything you need to <span className="text-gradient">automate your data</span>
           </motion.h1>
@@ -42,7 +42,7 @@ export default function Services() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mt-6 text-base leading-relaxed text-slate-400 sm:text-lg"
+            className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg"
           >
             From first extraction to production-ready workflow, we handle the
             full stack of AI and data automation for your business.
@@ -90,10 +90,10 @@ export default function Services() {
         <div className="mx-auto max-w-4xl px-6">
           <div className="glass relative overflow-hidden rounded-[2.5rem] px-8 py-16 text-center sm:px-16">
             <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-500/30 blur-3xl" />
-            <h2 className="relative font-display text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="relative font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
               Not sure which service fits your need?
             </h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-slate-400">
+            <p className="relative mx-auto mt-4 max-w-xl text-slate-600">
               Book a free consultation and we&apos;ll map out the right solution for your business.
             </p>
             <div className="relative mt-8 flex justify-center">

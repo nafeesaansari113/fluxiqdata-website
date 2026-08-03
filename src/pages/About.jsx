@@ -47,7 +47,7 @@ export default function About() {
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-300"
+            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-600"
           >
             About FluxIQ Data
           </motion.span>
@@ -55,7 +55,7 @@ export default function About() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="mt-6 font-display text-4xl font-bold leading-tight text-white sm:text-5xl"
+            className="mt-6 font-display text-4xl font-bold leading-tight text-slate-900 sm:text-5xl"
           >
             We build the automation layer behind
             <span className="text-gradient"> intelligent businesses</span>
@@ -64,7 +64,7 @@ export default function About() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mt-6 text-base leading-relaxed text-slate-400 sm:text-lg"
+            className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg"
           >
             FluxIQ Data is a specialist company in AI automation, web scraping,
             data extraction, API integration, lead generation, OCR &amp; PDF
@@ -90,7 +90,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="glass rounded-2xl px-4 py-8 text-center text-sm font-medium text-slate-200 transition hover:-translate-y-1 hover:border-sky-400/30"
+                className="glass rounded-2xl px-4 py-8 text-center text-sm font-medium text-slate-900 transition hover:-translate-y-1 hover:border-sky-400/30"
               >
                 {area}
               </motion.div>
@@ -111,11 +111,11 @@ export default function About() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
                 <GlassCard className="h-full">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-300">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-600">
                     <v.icon size={22} />
                   </div>
-                  <h3 className="mt-5 font-display text-lg font-semibold text-white">{v.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{v.description}</p>
+                  <h3 className="mt-5 font-display text-lg font-semibold text-slate-900">{v.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{v.description}</p>
                 </GlassCard>
               </motion.div>
             ))}
@@ -138,9 +138,9 @@ export default function About() {
                 RG
               </div>
               <div>
-                <h3 className="font-display text-xl font-semibold text-white">Rebecca Gribble</h3>
-                <p className="mt-1 text-sm font-medium uppercase tracking-widest text-sky-300">Founder</p>
-                <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                <h3 className="font-display text-xl font-semibold text-slate-900">Rebecca Gribble</h3>
+                <p className="mt-1 text-sm font-medium uppercase tracking-widest text-sky-600">Founder</p>
+                <p className="mt-4 text-sm leading-relaxed text-slate-600">
                   Rebecca founded FluxIQ Data to help businesses turn scattered,
                   manual data work into reliable automation and intelligence
                   systems, leading the company&apos;s product direction and client
@@ -148,7 +148,7 @@ export default function About() {
                 </p>
                 <a
                   href="mailto:gribblerebecca006@gmail.com"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-sky-300 hover:text-sky-200"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-sky-600 hover:text-sky-700"
                 >
                   <Mail size={16} />
                   gribblerebecca006@gmail.com
@@ -163,10 +163,10 @@ export default function About() {
         <div className="mx-auto max-w-4xl px-6">
           <div className="glass relative overflow-hidden rounded-[2.5rem] px-8 py-16 text-center sm:px-16">
             <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-indigo-500/30 blur-3xl" />
-            <h2 className="relative font-display text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="relative font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
               Let&apos;s build your automation layer
             </h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-slate-400">
+            <p className="relative mx-auto mt-4 max-w-xl text-slate-600">
               Tell us what&apos;s eating your team&apos;s time and we&apos;ll show you what can be automated.
             </p>
             <div className="relative mt-8 flex justify-center">

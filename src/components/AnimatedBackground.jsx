@@ -39,7 +39,7 @@ export default function AnimatedBackground({ variant = 'hero' }) {
         ))}
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050816]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white" />
     </div>
   )
 }

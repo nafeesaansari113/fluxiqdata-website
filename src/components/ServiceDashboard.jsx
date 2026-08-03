@@ -10,7 +10,7 @@ export default function ServiceDashboard({ items }) {
     <GlassCard hover={false} className="p-0">
       <div className="grid grid-cols-1 lg:grid-cols-4">
         {/* Column of tabs */}
-        <div className="border-b border-white/5 lg:col-span-1 lg:border-b-0 lg:border-r">
+        <div className="border-b border-slate-200 lg:col-span-1 lg:border-b-0 lg:border-r">
           <div className="flex overflow-x-auto lg:block lg:overflow-visible">
             {items.map((item, i) => (
               <button
@@ -18,8 +18,8 @@ export default function ServiceDashboard({ items }) {
                 onClick={() => setActiveIndex(i)}
                 className={`flex shrink-0 items-center gap-3 whitespace-nowrap px-5 py-4 text-left text-sm font-medium transition lg:w-full ${
                   i === activeIndex
-                    ? 'bg-sky-400/10 text-sky-300'
-                    : 'text-slate-400 hover:bg-white/[0.02] hover:text-slate-200'
+                    ? 'bg-sky-400/10 text-sky-600'
+                    : 'text-slate-600 hover:bg-slate-900/[0.03] hover:text-slate-800'
                 }`}
               >
                 <span
@@ -35,12 +35,12 @@ export default function ServiceDashboard({ items }) {
 
         {/* JSON sample panel */}
         <div className="lg:col-span-3">
-          <div className="flex items-center justify-between border-b border-white/5 px-6 py-4">
+          <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs font-medium uppercase tracking-widest text-emerald-300">Active</span>
+              <span className="text-xs font-medium uppercase tracking-widest text-emerald-600">Active</span>
             </div>
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-slate-400">
+            <span className="rounded-full border border-slate-200 bg-slate-900/[0.03] px-3 py-1 text-xs text-slate-600">
               Sample response
             </span>
           </div>
@@ -56,7 +56,7 @@ export default function ServiceDashboard({ items }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="overflow-x-auto px-6 pb-6 pt-3 font-mono text-xs leading-relaxed text-sky-200/90 sm:text-sm"
+              className="overflow-x-auto px-6 pb-6 pt-3 font-mono text-xs leading-relaxed text-sky-800/90 sm:text-sm"
             >
               {JSON.stringify(active.sample, null, 2)}
             </motion.pre>

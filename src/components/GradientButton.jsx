@@ -16,7 +16,7 @@ export default function GradientButton({
   const styles =
     variant === 'primary'
       ? 'bg-gradient-to-r from-sky-400 to-indigo-500 text-[#050816] shadow-lg shadow-sky-500/20 hover:shadow-sky-400/40 hover:-translate-y-0.5 hover:brightness-110'
-      : 'glass text-slate-100 hover:border-sky-400/40 hover:-translate-y-0.5 hover:text-white'
+      : 'glass text-slate-900 hover:border-sky-400/40 hover:-translate-y-0.5 hover:text-slate-900'
 
   const classes = `${base} ${styles} ${className}`
 
