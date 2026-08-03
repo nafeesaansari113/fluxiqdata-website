@@ -9,6 +9,11 @@ import ProjectCard from '../components/ProjectCard'
 import TechBadge from '../components/TechBadge'
 import TestimonialCard from '../components/TestimonialCard'
 import ServiceDashboard from '../components/ServiceDashboard'
+import TrustBar from '../components/TrustBar'
+import ComparisonTable from '../components/ComparisonTable'
+import CaseStudyCard from '../components/CaseStudyCard'
+import ClientLogoMarquee from '../components/ClientLogoMarquee'
+import FAQAccordion from '../components/FAQAccordion'
 import useCountUp from '../hooks/useCountUp'
 import { services } from '../data/services'
 import { dataSolutions } from '../data/dataSolutions'
@@ -16,6 +21,8 @@ import { dashboardSamples } from '../data/dashboardSamples'
 import { projects } from '../data/projects'
 import { techStack } from '../data/techStack'
 import { testimonials } from '../data/testimonials'
+import { caseStudies } from '../data/caseStudies'
+import { faqs } from '../data/faqs'
 
 const whyUs = [
   { icon: Zap, value: 500, suffix: 'K+', label: 'API Calls Delivered', format: (v) => `${Math.round(v)}K+` },
@@ -112,6 +119,11 @@ export default function Home() {
             <span>Enterprise Grade Security</span>
           </motion.div>
         </div>
+      </section>
+
+      {/* TRUST BAR */}
+      <section className="relative px-6 pb-4">
+        <TrustBar />
       </section>
 
       {/* ABOUT PREVIEW */}
@@ -228,6 +240,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* COMPARISON TABLE */}
+      <section className="relative py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHeading
+            eyebrow="Why It's Different"
+            title="FluxIQ Data vs. the typical freelancer or agency"
+            description="Sample-first delivery, transparent scope, and direct communication, without the overhead of a bloated agency process."
+          />
+          <div className="mt-16">
+            <ComparisonTable />
+          </div>
+        </div>
+      </section>
+
+      {/* CASE STUDIES */}
+      <section className="relative py-28">
+        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
+        <div className="relative mx-auto max-w-7xl px-6">
+          <SectionHeading
+            eyebrow="Case Studies"
+            title="Real problems, real automation outcomes"
+            description="A closer look at how FluxIQ Data engagements translate into measurable results."
+          />
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {caseStudies.map((study, i) => (
+              <CaseStudyCard key={study.client} study={study} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WHY CHOOSE US */}
       <section className="relative py-28">
         <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
@@ -277,6 +320,14 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CLIENT LOGOS */}
+      <section className="relative overflow-hidden py-16">
+        <SectionHeading eyebrow="Who We Work With" title="Trusted by teams across industries" />
+        <div className="relative mt-14">
+          <ClientLogoMarquee />
+        </div>
+      </section>
+
       {/* TESTIMONIALS */}
       <section className="relative py-28">
         <div className="mx-auto max-w-7xl px-6">
@@ -285,6 +336,16 @@ export default function Home() {
             {testimonials.map((t, i) => (
               <TestimonialCard key={t.name} testimonial={t} index={i} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="relative py-28">
+        <div className="mx-auto max-w-4xl px-6">
+          <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
+          <div className="mt-16">
+            <FAQAccordion items={faqs} />
           </div>
         </div>
       </section>
