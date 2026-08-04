@@ -1,113 +1,118 @@
-import { useEffect, useState } from 'react'
-import { NavLink, Link } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { Menu, X, ChevronDown } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/services', label: 'Services' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/contact', label: 'Contact' },
+const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'Services', to: '/services' },
+  { label: 'Solutions', to: '/services#solutions' },
+  { label: 'Case Studies', to: '/projects' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-  }, [open])
+  useEffect(() => setOpen(false), [pathname])
 
   return (
     <header
-      className={`fixed top-0 left-0 z-[60] w-full transition-all duration-300 ${
-        scrolled ? 'py-3' : 'py-5'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100'
+          : 'bg-transparent'
       }`}
     >
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-5 transition-all duration-300 sm:px-6 ${
-          scrolled ? 'glass mx-4 py-3 shadow-lg shadow-black/20 sm:mx-6' : 'py-2'
-        }`}
-      >
-        <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 text-sm font-bold text-[#050816]">
-            F
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 shadow-sm transition-all group-hover:shadow-blue-200 group-hover:shadow-md">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.5 4.5-1.35 8-6.25 8-11.5V6l-8-4z" fill="white" opacity="0.9"/>
+              <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <span className="font-display text-xl font-bold text-slate-900">
+            FluxIQ <span className="text-blue-600">Data</span>
           </span>
-          Flux<span className="text-gradient">IQ</span>
-          <span className="ml-1 hidden text-slate-600 font-body text-sm font-normal sm:inline">Data</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <NavLink
+        {/* Desktop nav links */}
+        <div className="hidden items-center gap-8 lg:flex">
+          {navLinks.map((link) => (
+            <Link
               key={link.to}
               to={link.to}
-              className={({ isActive }) =>
-                `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  isActive ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'
-                }`
-              }
+              className={`text-sm font-medium transition-colors duration-200 ${
+                pathname === link.to
+                  ? 'text-blue-600'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
             >
               {link.label}
-            </NavLink>
+            </Link>
           ))}
-        </nav>
+        </div>
 
-        <div className="hidden md:block">
+        {/* Desktop CTA */}
+        <div className="hidden items-center gap-4 lg:flex">
           <Link
             to="/contact"
-            className="rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-[#050816] shadow-md shadow-sky-500/20 transition hover:shadow-sky-400/40 hover:brightness-110"
+            className="btn-primary text-sm px-5 py-2.5"
           >
-            Get Started
+            Book Free Consultation
           </Link>
         </div>
 
+        {/* Mobile hamburger */}
         <button
-          className="text-slate-900 md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition lg:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
         >
-          {open ? <X size={26} /> : <Menu size={26} />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
-      </div>
+      </nav>
 
+      {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mx-4 mt-2 overflow-hidden rounded-2xl glass sm:mx-6 md:hidden"
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-b border-slate-100 bg-white lg:hidden"
           >
-            <div className="flex flex-col gap-1 p-4">
-              {links.map((link) => (
-                <NavLink
+            <div className="flex flex-col gap-1 px-6 pb-6 pt-2">
+              {navLinks.map((link) => (
+                <Link
                   key={link.to}
                   to={link.to}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    `rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                      isActive ? 'bg-slate-900/5 text-slate-900' : 'text-slate-600 hover:bg-slate-900/5 hover:text-slate-900'
-                    }`
-                  }
+                  className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                    pathname === link.to
+                      ? 'bg-blue-50 text-blue-600'
+                      : 'text-slate-700 hover:bg-slate-50'
+                  }`}
                 >
                   {link.label}
-                </NavLink>
+                </Link>
               ))}
               <Link
                 to="/contact"
-                onClick={() => setOpen(false)}
-                className="mt-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 px-4 py-3 text-center text-base font-semibold text-[#050816]"
+                className="btn-primary mt-3 justify-center text-sm"
               >
-                Get Started
+                Book Free Consultation
               </Link>
             </div>
           </motion.div>

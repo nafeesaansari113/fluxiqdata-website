@@ -1,25 +1,36 @@
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 
 export default function Loader() {
   return (
-    <motion.div
-      initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
-      aria-hidden="true"
-    >
-      <div className="flex flex-col items-center gap-5">
-        <div className="relative h-16 w-16">
-          <div className="absolute inset-0 rounded-full border-2 border-slate-200" />
-          <div className="absolute inset-0 rounded-full border-2 border-t-sky-400 border-r-indigo-400 border-b-transparent border-l-transparent animate-spin" />
-          <div className="absolute inset-[6px] rounded-full bg-gradient-to-br from-sky-400/20 to-indigo-500/20 blur-md" />
+    <AnimatePresence>
+      <motion.div
+        key="loader"
+        initial={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.4 }}
+        className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-white"
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 shadow-lg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.5 4.5-1.35 8-6.25 8-11.5V6l-8-4z" fill="white" opacity="0.9"/>
+              <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <span className="font-display text-2xl font-bold text-slate-900">
+            FluxIQ <span className="text-blue-600">Data</span>
+          </span>
         </div>
-        <p className="font-display text-sm tracking-[0.3em] text-slate-600 uppercase">
-          Flux<span className="text-gradient">IQ</span>
-        </p>
-      </div>
-    </motion.div>
+        {/* Loading bar */}
+        <div className="mt-8 h-0.5 w-48 overflow-hidden rounded-full bg-slate-100">
+          <motion.div
+            initial={{ x: '-100%' }}
+            animate={{ x: '100%' }}
+            transition={{ duration: 1, ease: 'easeInOut', repeat: Infinity }}
+            className="h-full w-1/2 rounded-full bg-blue-600"
+          />
+        </div>
+      </motion.div>
+    </AnimatePresence>
   )
 }

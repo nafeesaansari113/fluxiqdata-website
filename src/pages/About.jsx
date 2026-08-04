@@ -1,180 +1,180 @@
-import { motion } from 'framer-motion'
-import { Target, Eye, HeartHandshake, ArrowRight, Mail } from 'lucide-react'
+import { useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { motion, useInView } from 'framer-motion'
+import { ArrowRight, Star, CheckCircle2, Globe, Users, Zap, Shield } from 'lucide-react'
 import SEO from '../components/SEO'
-import AnimatedBackground from '../components/AnimatedBackground'
-import SectionHeading from '../components/SectionHeading'
-import GradientButton from '../components/GradientButton'
-import GlassCard from '../components/GlassCard'
 
-const focusAreas = [
-  'AI Automation', 'Web Scraping', 'Data Extraction', 'API Integration',
-  'Lead Generation', 'OCR & PDF Extraction', 'Data Cleaning', 'Business Automation',
+function Reveal({ children, delay = 0, className = '' }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-60px' })
+  return (
+    <motion.div ref={ref} initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay, ease: [0.25, 0.1, 0.25, 1] }} className={className}>
+      {children}
+    </motion.div>
+  )
+}
+
+const team = [
+  { name: 'Bilal A.', title: 'Lead Automation Engineer', specialty: 'Python, Playwright, LangChain' },
+  { name: 'Aisha K.', title: 'AI Solutions Architect', specialty: 'OpenAI, Claude, Data Pipelines' },
+  { name: 'Marcus T.', title: 'Data Engineering Lead', specialty: 'PostgreSQL, AWS, FastAPI' },
+  { name: 'Sofia R.', title: 'Client Success Manager', specialty: 'Project Management, QA' },
 ]
 
 const values = [
-  {
-    icon: Target,
-    title: 'Our Mission',
-    description:
-      'To make advanced data and AI automation accessible to every business, regardless of size, by turning complex pipelines into simple, dependable systems.',
-  },
-  {
-    icon: Eye,
-    title: 'Our Vision',
-    description:
-      'A future where every business decision is powered by clean, real-time data and intelligent automation running quietly in the background.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'How We Work',
-    description:
-      'Sample-first delivery, transparent communication, and scalable architecture from day one, so what we build keeps working as you grow.',
-  },
+  { icon: Zap, title: 'Speed Without Compromise', desc: 'We move fast — 48h samples, weekly sprints — without cutting corners on quality or reliability.' },
+  { icon: Shield, title: 'Security First', desc: 'Every engagement begins with an NDA. Enterprise-grade security, encrypted transfers, GDPR compliance.' },
+  { icon: Users, title: 'Client Partnership', desc: 'We work like an extension of your team — direct Slack access, weekly updates, full transparency.' },
+  { icon: Globe, title: 'Global Reach', desc: 'Remote-first team serving clients across North America, Europe, Middle East, and Southeast Asia.' },
 ]
 
 export default function About() {
   return (
     <>
       <SEO
-        title="About Us"
-        description="FluxIQ Data is a specialist AI and data automation company helping startups and enterprises build intelligent, scalable systems."
+        title="About FluxIQ Data — AI Automation & Data Solutions Agency"
+        description="Learn about FluxIQ Data — a specialist AI automation and data engineering agency helping startups and enterprises automate their data workflows."
         path="/about"
       />
 
-      <section className="relative overflow-hidden pt-40 pb-20">
-        <AnimatedBackground />
-        <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <motion.span
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-600"
-          >
-            About FluxIQ Data
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="mt-6 font-display text-4xl font-bold leading-tight text-slate-900 sm:text-5xl"
-          >
-            We build the automation layer behind
-            <span className="text-gradient"> intelligent businesses</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg"
-          >
-            FluxIQ Data is a specialist company in AI automation, web scraping,
-            data extraction, API integration, lead generation, OCR &amp; PDF
-            extraction, data cleaning, and business automation. We work with
-            startups and enterprises to turn scattered, manual data work into
-            reliable, scalable systems.
-          </motion.p>
-        </div>
-      </section>
-
-      <section className="relative py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading
-            eyebrow="What We Specialize In"
-            title="One team, the full data-to-decision pipeline"
-            description="Every service is designed to work together, so your data moves cleanly from source to system."
-          />
-          <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {focusAreas.map((area, i) => (
-              <motion.div
-                key={area}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="glass rounded-2xl px-4 py-8 text-center text-sm font-medium text-slate-900 transition hover:-translate-y-1 hover:border-sky-400/30"
-              >
-                {area}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {values.map((v, i) => (
-              <motion.div
-                key={v.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <GlassCard className="h-full">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-600">
-                    <v.icon size={22} />
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-semibold text-slate-900">{v.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{v.description}</p>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative py-20">
-        <div className="mx-auto max-w-5xl px-6">
-          <SectionHeading eyebrow="Leadership" title="Meet the founder" />
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.6 }}
-            className="mt-14"
-          >
-            <GlassCard hover={false} className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-sky-400 to-indigo-500 font-display text-3xl font-bold text-[#050816]">
-                RG
-              </div>
-              <div>
-                <h3 className="font-display text-xl font-semibold text-slate-900">Rebecca Gribble</h3>
-                <p className="mt-1 text-sm font-medium uppercase tracking-widest text-sky-600">Founder</p>
-                <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                  Rebecca founded FluxIQ Data to help businesses turn scattered,
-                  manual data work into reliable automation and intelligence
-                  systems, leading the company&apos;s product direction and client
-                  delivery.
-                </p>
-                <a
-                  href="mailto:gribblerebecca006@gmail.com"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-sky-600 hover:text-sky-700"
-                >
-                  <Mail size={16} />
-                  gribblerebecca006@gmail.com
-                </a>
-              </div>
-            </GlassCard>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="relative py-24">
-        <div className="mx-auto max-w-4xl px-6">
-          <div className="glass relative overflow-hidden rounded-[2.5rem] px-8 py-16 text-center sm:px-16">
-            <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-indigo-500/30 blur-3xl" />
-            <h2 className="relative font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
-              Let&apos;s build your automation layer
-            </h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-slate-600">
-              Tell us what&apos;s eating your team&apos;s time and we&apos;ll show you what can be automated.
+      {/* Header */}
+      <section className="bg-white pt-32 pb-20">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <Reveal>
+            <span className="eyebrow">About Us</span>
+            <h1 className="mt-6 font-display text-5xl font-bold text-slate-900 sm:text-6xl">
+              A Specialist Automation<br />
+              <span className="text-gradient">Partner, Not an Agency</span>
+            </h1>
+            <p className="mx-auto mt-7 max-w-2xl text-xl text-slate-600">
+              FluxIQ Data was built by engineers who got tired of seeing companies waste weeks on manual data work that could be automated in days.
             </p>
-            <div className="relative mt-8 flex justify-center">
-              <GradientButton to="/contact" icon={ArrowRight}>
-                Book Free Consultation
-              </GradientButton>
-            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Mission & story */}
+      <section className="section section-bg-soft">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid items-center gap-16 lg:grid-cols-2">
+            <Reveal>
+              <span className="eyebrow">Our Story</span>
+              <h2 className="mt-5 font-display text-4xl font-bold text-slate-900">
+                Built by engineers,<br />for engineering-grade results
+              </h2>
+              <p className="mt-5 text-lg text-slate-600 leading-relaxed">
+                We started FluxIQ Data after spending years in data engineering and automation consulting — watching businesses struggle with the same problems over and over: fragile scrapers, manual data entry, disconnected systems.
+              </p>
+              <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                We set out to build something different: a boutique agency that combines the speed of a startup with the rigor of enterprise engineering. Every solution we ship is documented, tested, and built to last.
+              </p>
+              <div className="mt-8 flex flex-col gap-3">
+                {[
+                  'Sample-first delivery — see it work before you pay',
+                  'Direct access to the engineers building your solution',
+                  'No bloated agency overhead or account manager chains',
+                  'Long-term partnerships, not one-off transactions',
+                ].map((item) => (
+                  <div key={item} className="flex items-start gap-3">
+                    <CheckCircle2 size={18} className="text-blue-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-700">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.15}>
+              <div className="overflow-hidden rounded-2xl">
+                <img
+                  src="/hero-office.jpg"
+                  alt="FluxIQ Data team"
+                  className="w-full h-96 object-cover"
+                />
+              </div>
+              <div className="mt-4 grid grid-cols-3 gap-4">
+                {[
+                  { n: '120+', l: 'Projects' },
+                  { n: '98%', l: 'Success Rate' },
+                  { n: '15+', l: 'Industries' },
+                ].map(({ n, l }) => (
+                  <div key={l} className="card p-5 text-center">
+                    <p className="font-display text-2xl font-extrabold text-blue-600">{n}</p>
+                    <p className="mt-1 text-xs text-slate-500">{l}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="section bg-white">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">Our Values</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900">What We Stand For</h2>
+          </Reveal>
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map(({ icon: Icon, title, desc }, i) => (
+              <Reveal key={title} delay={i * 0.08}>
+                <div className="card p-7 h-full">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600">
+                    <Icon size={20} className="text-white" />
+                  </div>
+                  <h3 className="mt-5 font-display font-bold text-slate-900">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className="section section-bg-soft">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">The Team</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900">Expert Engineers,<br />Not Account Managers</h2>
+          </Reveal>
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {team.map(({ name, title, specialty }, i) => (
+              <Reveal key={name} delay={i * 0.08}>
+                <div className="card p-7 text-center">
+                  <div className="mx-auto h-16 w-16 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center">
+                    <span className="font-display text-2xl font-bold text-blue-600">{name[0]}</span>
+                  </div>
+                  <h3 className="mt-4 font-display font-bold text-slate-900">{name}</h3>
+                  <p className="mt-1 text-sm text-slate-500">{title}</p>
+                  <span className="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{specialty}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section bg-white">
+        <div className="mx-auto max-w-3xl px-6 text-center">
+          <Reveal>
+            <h2 className="font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              Let's work together
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-slate-600">
+              Tell us about your automation challenge. We'll get back within 24 hours.
+            </p>
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Link to="/contact" className="btn-primary">
+                Start a Conversation <ArrowRight size={16} />
+              </Link>
+              <Link to="/projects" className="btn-secondary">
+                See Our Work
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About FluxIQ Data — AI Automation Agency</title>
+  <meta name="description" content="Learn about FluxIQ Data — a specialist AI automation and data engineering agency helping startups and enterprises automate their data workflows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-header { padding: 140px 0 72px; text-align: center; }
+    .page-header h1 { font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 800; margin: 16px 0 20px; }
+    .page-header p { font-size: 1.15rem; color: var(--text-muted); max-width: 560px; margin: 0 auto; }
+    .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-split img { width: 100%; height: 420px; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-lg); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; color: var(--text-muted); }
+    .check-list li svg { color: var(--blue); flex-shrink: 0; margin-top: 2px; }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .mini-stat { padding: 20px; text-align: center; }
+    .mini-stat .n { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; color: var(--blue); }
+    .mini-stat p { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .team-card { padding: 28px; text-align: center; }
+    .team-avatar { width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #eff6ff, #dbeafe); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .team-avatar span { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; color: var(--blue); }
+    .team-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .team-card .role { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+    .spec-badge { display: inline-block; background: var(--bg-muted); padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+    @media (max-width: 1024px) { .about-split { grid-template-columns: 1fr; } .about-split img { height: 280px; } .values-grid, .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .values-grid, .team-grid { grid-template-columns: 1fr; } .mini-stats { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+<div id="scroll-bar"></div>
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.5 4.5-1.35 8-6.25 8-11.5V6l-8-4z" fill="white" opacity="0.9"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="nav-logo-text">FluxIQ <span>Data</span></span></a>
+    <nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="services.html#solutions">Solutions</a><a href="projects.html">Case Studies</a><a href="about.html" class="active">About</a><a href="contact.html">Contact</a></nav>
+    <div class="nav-cta"><a href="contact.html" class="btn btn-primary" style="font-size:0.875rem;padding:10px 20px;">Book Free Consultation</a></div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu"><a href="index.html">Home</a><a href="services.html">Services</a><a href="projects.html">Case Studies</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html" class="btn btn-primary">Book Free Consultation</a></div>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <span class="eyebrow reveal"><span class="dot"></span>About Us</span>
+    <h1 class="reveal">A Specialist Automation<br><span class="text-gradient">Partner, Not an Agency</span></h1>
+    <p class="reveal">FluxIQ Data was built by engineers who got tired of seeing companies waste weeks on manual data work that could be automated in days.</p>
+  </div>
+</div>
+
+<!-- Story -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="about-split">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Our Story</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;margin:16px 0 16px;">Built by engineers,<br>for engineering-grade results</h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:16px;">We started FluxIQ Data after spending years in data engineering and automation consulting — watching businesses struggle with the same problems: fragile scrapers, manual data entry, disconnected systems.</p>
+        <p style="color:var(--text-muted);line-height:1.8;">We set out to build something different: a boutique agency that combines the speed of a startup with the rigor of enterprise engineering. Every solution we ship is documented, tested, and built to last.</p>
+        <ul class="check-list">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Sample-first delivery — see it work before you pay</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Direct access to the engineers building your solution</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>No bloated agency overhead or account manager chains</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Long-term partnerships, not one-off transactions</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <img src="public/hero-office.jpg" alt="FluxIQ Data team" />
+        <div class="mini-stats">
+          <div class="card mini-stat"><div class="n">120+</div><p>Projects</p></div>
+          <div class="card mini-stat"><div class="n">98%</div><p>Success Rate</p></div>
+          <div class="card mini-stat"><div class="n">15+</div><p>Industries</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Our Values</span>
+      <h2>What We Stand For</h2>
+    </div>
+    <div class="values-grid">
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#2563eb;color:#fff;border-color:#2563eb;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Speed Without Compromise</h3>
+        <p>We move fast — 48h samples, weekly sprints — without cutting corners on quality or reliability.</p>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#2563eb;color:#fff;border-color:#2563eb;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Security First</h3>
+        <p>Every engagement starts with an NDA. Enterprise-grade security, encrypted transfers, GDPR compliance.</p>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#2563eb;color:#fff;border-color:#2563eb;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Client Partnership</h3>
+        <p>We work like an extension of your team — direct Slack access, weekly updates, full transparency.</p>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#2563eb;color:#fff;border-color:#2563eb;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Global Reach</h3>
+        <p>Remote-first team serving clients across North America, Europe, Middle East, and Southeast Asia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>The Team</span>
+      <h2>Expert Engineers,<br>Not Account Managers</h2>
+    </div>
+    <div class="team-grid">
+      <div class="card team-card reveal"><div class="team-avatar"><span>B</span></div><h3>Bilal A.</h3><p class="role">Lead Automation Engineer</p><span class="spec-badge">Python · Playwright · LangChain</span></div>
+      <div class="card team-card reveal"><div class="team-avatar"><span>A</span></div><h3>Aisha K.</h3><p class="role">AI Solutions Architect</p><span class="spec-badge">OpenAI · Claude · Pipelines</span></div>
+      <div class="card team-card reveal"><div class="team-avatar"><span>M</span></div><h3>Marcus T.</h3><p class="role">Data Engineering Lead</p><span class="spec-badge">PostgreSQL · AWS · FastAPI</span></div>
+      <div class="card team-card reveal"><div class="team-avatar"><span>S</span></div><h3>Sofia R.</h3><p class="role">Client Success Manager</p><span class="spec-badge">Project Mgmt · QA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container"><div class="cta-box reveal"><div class="eyebrow-white"><span style="width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block;"></span>Work With Us</div><h2>Let's work together</h2><p>Tell us about your automation challenge. We'll get back within 24 hours.</p><div class="cta-btns"><a href="contact.html" class="btn btn-white">Start a Conversation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="projects.html" class="btn btn-ghost-white">See Our Work</a></div></div></div>
+</section>
+
+<footer id="footer"><div class="footer-cta"><div class="container"><div class="footer-cta-inner"><div><h3>Ready to automate your business?</h3><p>Get a free consultation — no commitment required.</p></div><a href="contact.html" class="btn btn-white">Schedule Free Consultation</a></div></div></div><div class="footer-main"><div class="container"><div class="footer-bottom" style="border-top:none;padding-top:40px;"><p>© 2025 FluxIQ Data. All rights reserved.</p><div class="footer-bottom-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div></div></div></div></footer>
+<button id="back-to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script src="script.js"></script>
+</body>
+</html>

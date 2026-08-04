@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — FluxIQ Data | AI Automation & Data Solutions</title>
+  <meta name="description" content="Explore FluxIQ Data's full range of services: AI automation, web scraping, data extraction, API integration, OCR, and business automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-header { padding: 140px 0 72px; background: #fff; text-align: center; }
+    .page-header .eyebrow { margin-bottom: 16px; }
+    .page-header h1 { font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 800; margin-bottom: 20px; }
+    .page-header p { font-size: 1.15rem; color: var(--text-muted); max-width: 560px; margin: 0 auto; }
+    .feature-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .feature-list li { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text-muted); }
+    .feature-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+  </style>
+</head>
+<body>
+<div id="scroll-bar"></div>
+
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.5 4.5-1.35 8-6.25 8-11.5V6l-8-4z" fill="white" opacity="0.9"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="nav-logo-text">FluxIQ <span>Data</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="services.html#solutions">Solutions</a>
+      <a href="projects.html">Case Studies</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-primary" style="font-size:0.875rem;padding:10px 20px;">Book Free Consultation</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="projects.html">Case Studies</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-primary">Book Free Consultation</a>
+  </div>
+</header>
+
+<!-- Header -->
+<div class="page-header">
+  <div class="container">
+    <span class="eyebrow reveal"><span class="dot"></span>Our Services</span>
+    <h1 class="reveal">Everything Your Business Needs<br><span class="text-gradient">to Automate &amp; Scale</span></h1>
+    <p class="reveal">From intelligent data pipelines to full AI automation — we cover the complete stack so you can focus on what matters.</p>
+  </div>
+</div>
+
+<!-- Services Full Grid -->
+<section class="section">
+  <div class="container">
+    <div class="services-grid">
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#eff6ff;color:#2563eb;border-color:#bfdbfe;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <h3>AI Automation</h3>
+        <p>End-to-end AI workflow automation powered by GPT-4, Claude, and LangChain. Autonomous agents, document processing, and intelligent decision engines.</p>
+        <ul class="feature-list"><li>GPT-4 &amp; Claude integration</li><li>Autonomous AI agents</li><li>Document intelligence</li><li>Workflow orchestration</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#f5f3ff;color:#7c3aed;border-color:#ddd6fe;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Web Scraping</h3>
+        <p>Scalable, resilient scrapers with anti-bot bypass, JS rendering, proxy rotation, and scheduled delivery for any website.</p>
+        <ul class="feature-list"><li>Playwright &amp; Selenium</li><li>Anti-bot &amp; CAPTCHA bypass</li><li>Scheduled pipelines</li><li>Proxy rotation</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <h3>Data Extraction</h3>
+        <p>Extract structured data from PDFs, emails, APIs, and databases. Clean, normalize, and deliver in any format.</p>
+        <ul class="feature-list"><li>PDF &amp; email parsing</li><li>Data normalization</li><li>Multi-source merging</li><li>Custom output formats</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#fff7ed;color:#ea580c;border-color:#fed7aa;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <h3>API Integration</h3>
+        <p>Connect CRMs, ERPs, payment systems, and SaaS tools with custom middleware and webhook infrastructure.</p>
+        <ul class="feature-list"><li>REST &amp; GraphQL APIs</li><li>Webhook systems</li><li>OAuth &amp; auth flows</li><li>Error handling &amp; retry</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#fdf2f8;color:#db2777;border-color:#fbcfe8;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3>OCR Solutions</h3>
+        <p>AI-powered OCR for invoices, contracts, IDs, and forms. Structured JSON output with field validation and confidence scoring.</p>
+        <ul class="feature-list"><li>Invoice &amp; receipt OCR</li><li>Handwriting recognition</li><li>Table extraction</li><li>Structured JSON output</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#ecfeff;color:#0891b2;border-color:#a5f3fc;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+        <h3>Business Automation</h3>
+        <p>Automate reporting, data entry, notifications, and scheduling — saving your team dozens of hours weekly.</p>
+        <ul class="feature-list"><li>Workflow automation</li><li>Report generation</li><li>Notification systems</li><li>Scheduled tasks</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#fffbeb;color:#d97706;border-color:#fde68a;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h3>Market Intelligence</h3>
+        <p>Continuous competitor price monitoring, listing analysis, and market trends with real-time dashboards and alerts.</p>
+        <ul class="feature-list"><li>Price monitoring</li><li>Competitor tracking</li><li>Trend analysis</li><li>Automated alerts</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#fff1f2;color:#e11d48;border-color:#fecdd3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Lead Generation</h3>
+        <p>Targeted B2B lead scraping, enrichment, and CRM import pipelines. Find decision-makers with verified contact data at scale.</p>
+        <ul class="feature-list"><li>LinkedIn &amp; directory scraping</li><li>Email verification</li><li>CRM import pipelines</li><li>Custom targeting</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="card service-card reveal">
+        <div class="service-icon" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Cloud Infrastructure</h3>
+        <p>Managed deployment of automation pipelines on AWS, GCP, or your own servers with 99.9% uptime SLAs.</p>
+        <ul class="feature-list"><li>AWS deployment</li><li>Docker &amp; Kubernetes</li><li>Monitoring &amp; alerts</li><li>Managed uptime SLA</li></ul>
+        <a href="contact.html" class="learn-more" style="margin-top:20px;display:inline-flex;">Get Started <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Solutions section -->
+<section class="section section-soft" id="solutions">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Data Intelligence Solutions</span>
+      <h2>Ongoing Intelligence Platforms</h2>
+      <p>Not one-off scripts — production platforms that keep delivering fresh, structured data every day.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card service-card reveal" style="text-align:center;">
+        <div class="service-icon" style="background:#2563eb;color:#fff;border-color:#2563eb;margin:0 auto 20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3>E-Commerce Intelligence</h3>
+        <p>Product, pricing, and inventory data from any marketplace — Amazon, eBay, Shopify, and beyond. Delivered fresh daily.</p>
+      </div>
+      <div class="card service-card reveal" style="text-align:center;">
+        <div class="service-icon" style="background:#2563eb;color:#fff;border-color:#2563eb;margin:0 auto 20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <h3>Document Processing</h3>
+        <p>AI-powered extraction from contracts, invoices, legal docs, and government forms at any volume, any format.</p>
+      </div>
+      <div class="card service-card reveal" style="text-align:center;">
+        <div class="service-icon" style="background:#2563eb;color:#fff;border-color:#2563eb;margin:0 auto 20px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Real-Time Data Pipelines</h3>
+        <p>Continuous data feeds from multiple sources, normalized and delivered to your warehouse or dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="eyebrow-white"><span style="width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block;"></span>Free Consultation</div>
+      <h2>Ready to get started?</h2>
+      <p>Book a free consultation. We'll scope your project and deliver a sample in 48 hours.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn btn-white">Book Free Consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="projects.html" class="btn btn-ghost-white">View Case Studies</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+  <div class="footer-cta"><div class="container"><div class="footer-cta-inner"><div><h3>Ready to automate your business?</h3><p>Get a free consultation — no commitment required.</p></div><a href="contact.html" class="btn btn-white">Schedule Free Consultation <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div></div>
+  <div class="footer-main"><div class="container"><div class="footer-bottom" style="border-top:none;padding-top:40px;"><p>© 2025 FluxIQ Data. All rights reserved.</p><div class="footer-bottom-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div></div></div></div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+<a id="whatsapp-btn" href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="script.js"></script>
+</body>
+</html>

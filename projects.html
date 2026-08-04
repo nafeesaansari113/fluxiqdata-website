@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Studies — FluxIQ Data | AI & Data Automation Projects</title>
+  <meta name="description" content="See how FluxIQ Data has helped businesses automate data workflows, build AI pipelines, and drive measurable revenue outcomes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-header { padding: 140px 0 72px; background: #fff; text-align: center; }
+    .page-header h1 { font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 800; margin: 16px 0 20px; }
+    .page-header p { font-size: 1.15rem; color: var(--text-muted); max-width: 560px; margin: 0 auto; }
+    .project-list { display: flex; flex-direction: column; gap: 32px; }
+    .project-card { overflow: hidden; }
+    .project-inner { display: grid; grid-template-columns: 2fr 3fr; }
+    .project-img { position: relative; }
+    .project-img img { width: 100%; height: 320px; object-fit: cover; transition: transform 0.5s; }
+    .project-card:hover .project-img img { transform: scale(1.04); }
+    .project-img-overlay { position: absolute; inset: 0; background: linear-gradient(to right, transparent, rgba(0,0,0,0.1)); }
+    .project-tag { position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); padding: 4px 12px; border-radius: 100px; font-size: 0.72rem; font-weight: 700; color: var(--text); }
+    .project-body { padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; }
+    .project-client { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 8px; }
+    .project-body h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 18px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .project-tags span { background: var(--bg-muted); padding: 5px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .outcome-box { background: var(--blue-light); border: 1px solid var(--blue-border); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; }
+    .outcome-box .label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #60a5fa; margin-bottom: 6px; }
+    .outcome-box p { font-size: 0.9rem; font-weight: 600; color: #1e40af; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; }
+    .delivery-time { font-size: 0.85rem; color: var(--text-muted); }
+    .delivery-time strong { color: var(--text); }
+    @media (max-width: 768px) { .project-inner { grid-template-columns: 1fr; } .project-img img { height: 220px; } .project-body { padding: 24px; } }
+  </style>
+</head>
+<body>
+<div id="scroll-bar"></div>
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.5 4.5-1.35 8-6.25 8-11.5V6l-8-4z" fill="white" opacity="0.9"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="nav-logo-text">FluxIQ <span>Data</span></span></a>
+    <nav class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="services.html#solutions">Solutions</a><a href="projects.html" class="active">Case Studies</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div class="nav-cta"><a href="contact.html" class="btn btn-primary" style="font-size:0.875rem;padding:10px 20px;">Book Free Consultation</a></div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu"><a href="index.html">Home</a><a href="services.html">Services</a><a href="projects.html">Case Studies</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html" class="btn btn-primary">Book Free Consultation</a></div>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <span class="eyebrow reveal"><span class="dot"></span>Case Studies</span>
+    <h1 class="reveal">Real Problems.<br><span class="text-gradient">Measurable Outcomes.</span></h1>
+    <p class="reveal">A closer look at how FluxIQ Data engagements translate into real business results for our clients.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="project-list">
+      <div class="card project-card reveal">
+        <div class="project-inner">
+          <div class="project-img">
+            <img src="public/case-ecommerce.jpg" alt="E-Commerce Intelligence" />
+            <div class="project-img-overlay"></div>
+            <span class="project-tag">E-Commerce</span>
+          </div>
+          <div class="project-body">
+            <p class="project-client">DataNova Inc.</p>
+            <h2>Real-Time Competitor Price Intelligence Platform</h2>
+            <div class="project-tags"><span>Python</span><span>Playwright</span><span>PostgreSQL</span><span>FastAPI</span><span>Docker</span></div>
+            <div class="outcome-box">
+              <div class="label">Business Outcome</div>
+              <p>73% reduction in manual research time. $2.4M additional revenue from dynamic pricing strategy in Q1.</p>
+            </div>
+            <div class="project-footer">
+              <span class="delivery-time">Delivered in <strong>6 weeks</strong></span>
+              <a href="contact.html" class="learn-more">Start Similar Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card project-card reveal">
+        <div class="project-inner">
+          <div class="project-img">
+            <img src="public/case-automation.jpg" alt="AI Automation" />
+            <div class="project-img-overlay"></div>
+            <span class="project-tag">AI Automation</span>
+          </div>
+          <div class="project-body">
+            <p class="project-client">TerraLogic</p>
+            <h2>AI-Powered Invoice Processing Pipeline</h2>
+            <div class="project-tags"><span>OpenAI GPT-4</span><span>LangChain</span><span>OCR</span><span>Docker</span><span>AWS</span></div>
+            <div class="outcome-box">
+              <div class="label">Business Outcome</div>
+              <p>94% extraction accuracy. 10,000+ invoices processed daily. 60% reduction in AP processing costs.</p>
+            </div>
+            <div class="project-footer">
+              <span class="delivery-time">Delivered in <strong>4 weeks</strong></span>
+              <a href="contact.html" class="learn-more">Start Similar Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card project-card reveal">
+        <div class="project-inner">
+          <div class="project-img">
+            <img src="public/case-pipeline.jpg" alt="Data Pipeline" />
+            <div class="project-img-overlay"></div>
+            <span class="project-tag">Data Engineering</span>
+          </div>
+          <div class="project-body">
+            <p class="project-client">MarketEdge</p>
+            <h2>Multi-Source Market Intelligence Pipeline</h2>
+            <div class="project-tags"><span>FastAPI</span><span>AWS</span><span>Selenium</span><span>PostgreSQL</span><span>Redis</span></div>
+            <div class="outcome-box">
+              <div class="label">Business Outcome</div>
+              <p>Consolidated 15 disparate data sources. 40% faster reporting cycle. Real-time executive dashboards.</p>
+            </div>
+            <div class="project-footer">
+              <span class="delivery-time">Delivered in <strong>8 weeks</strong></span>
+              <a href="contact.html" class="learn-more">Start Similar Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container"><div class="cta-box reveal"><div class="eyebrow-white"><span style="width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block;"></span>Start Your Project</div><h2>Ready to Build Something<br>Like This?</h2><p>Book a free consultation and we'll scope your automation challenge in 24 hours.</p><div class="cta-btns"><a href="contact.html" class="btn btn-white">Book Free Consultation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="services.html" class="btn btn-ghost-white">View All Services</a></div></div></div>
+</section>
+
+<footer id="footer"><div class="footer-cta"><div class="container"><div class="footer-cta-inner"><div><h3>Ready to automate your business?</h3><p>Get a free consultation — no commitment required.</p></div><a href="contact.html" class="btn btn-white">Schedule Free Consultation</a></div></div></div><div class="footer-main"><div class="container"><div class="footer-bottom" style="border-top:none;padding-top:40px;"><p>© 2025 FluxIQ Data. All rights reserved.</p><div class="footer-bottom-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div></div></div></div></footer>
+<button id="back-to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script src="script.js"></script>
+</body>
+</html>

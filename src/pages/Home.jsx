@@ -1,375 +1,770 @@
-import { motion } from 'framer-motion'
-import { ArrowRight, ShieldCheck, Zap, Rocket, PackageCheck, BadgeCheck, Layers } from 'lucide-react'
-import SEO from '../components/SEO'
-import AnimatedBackground from '../components/AnimatedBackground'
-import GradientButton from '../components/GradientButton'
-import SectionHeading from '../components/SectionHeading'
-import ServiceCard from '../components/ServiceCard'
-import ProjectCard from '../components/ProjectCard'
-import TechBadge from '../components/TechBadge'
-import TestimonialCard from '../components/TestimonialCard'
-import ServiceDashboard from '../components/ServiceDashboard'
-import TrustBar from '../components/TrustBar'
-import ComparisonTable from '../components/ComparisonTable'
-import CaseStudyCard from '../components/CaseStudyCard'
-import ClientLogoMarquee from '../components/ClientLogoMarquee'
-import FAQAccordion from '../components/FAQAccordion'
-import useCountUp from '../hooks/useCountUp'
-import { services } from '../data/services'
-import { dataSolutions } from '../data/dataSolutions'
-import { dashboardSamples } from '../data/dashboardSamples'
-import { projects } from '../data/projects'
-import { techStack } from '../data/techStack'
-import { testimonials } from '../data/testimonials'
-import { caseStudies } from '../data/caseStudies'
-import { faqs } from '../data/faqs'
+import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { motion, useInView, animate } from 'framer-motion'
+import {
+  ArrowRight, Bot, Globe, Database, Plug, ScanText, Settings,
+  Zap, Shield, Code2, Users, LifeBuoy, CheckCircle2,
+  ChevronDown, ChevronUp, Star, Quote, Search, BarChart3,
+  Layers, Rocket, Clock, Target
+} from 'lucide-react'
 
-const whyUs = [
-  { icon: Zap, value: 500, suffix: 'K+', label: 'API Calls Delivered', format: (v) => `${Math.round(v)}K+` },
-  { icon: BadgeCheck, value: 98, suffix: '%', label: 'Success Rate' },
-  { icon: ShieldCheck, value: 100, suffix: '%', label: 'Enterprise Grade Security' },
-  { icon: Rocket, value: 48, suffix: 'h', label: 'Avg. Fast Delivery' },
-  { icon: PackageCheck, value: 100, suffix: '%', label: 'Sample First Approach' },
-  { icon: Layers, value: 10, suffix: 'x', label: 'Scalable Solutions' },
+/* ─── SEO ─────────────────────────────────────────────────────────────── */
+import SEO from '../components/SEO'
+
+/* ─── Fade-in on scroll hook ────────────────────────────────────────────── */
+function useReveal(delay = 0) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  return { ref, inView, delay }
+}
+
+/* ─── Animated Counter ───────────────────────────────────────────────────── */
+function Counter({ to, suffix = '', prefix = '' }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true })
+  const [display, setDisplay] = useState(0)
+
+  useEffect(() => {
+    if (!inView) return
+    const controls = animate(0, to, {
+      duration: 2,
+      ease: 'easeOut',
+      onUpdate: (v) => setDisplay(Math.round(v)),
+    })
+    return controls.stop
+  }, [inView, to])
+
+  return (
+    <span ref={ref} className="stat-number">
+      {prefix}{display}{suffix}
+    </span>
+  )
+}
+
+/* ─── Data ────────────────────────────────────────────────────────────── */
+const services = [
+  {
+    icon: Bot,
+    title: 'AI Automation',
+    description: 'End-to-end AI workflow automation — from GPT-powered agents to document processing and intelligent decision pipelines.',
+    color: 'bg-blue-50 text-blue-600 border-blue-100',
+  },
+  {
+    icon: Globe,
+    title: 'Web Scraping',
+    description: 'Scalable, resilient scrapers for any website. Anti-bot bypass, JS rendering with Playwright/Selenium, and scheduled delivery.',
+    color: 'bg-violet-50 text-violet-600 border-violet-100',
+  },
+  {
+    icon: Database,
+    title: 'Data Extraction',
+    description: 'Extract structured data from PDFs, scanned docs, emails, APIs, and databases. Clean, normalize, and deliver ready-to-use datasets.',
+    color: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+  },
+  {
+    icon: Plug,
+    title: 'API Integration',
+    description: 'Seamlessly connect your tools — CRMs, ERPs, payment systems, and third-party APIs — with custom middleware and webhook logic.',
+    color: 'bg-orange-50 text-orange-600 border-orange-100',
+  },
+  {
+    icon: ScanText,
+    title: 'OCR Solutions',
+    description: 'Accurate OCR for invoices, contracts, IDs, and forms. AI-powered extraction with structured JSON output and validation.',
+    color: 'bg-pink-50 text-pink-600 border-pink-100',
+  },
+  {
+    icon: Settings,
+    title: 'Business Automation',
+    description: 'Automate repetitive operations — reporting, data entry, notifications, scheduling — saving your team dozens of hours weekly.',
+    color: 'bg-cyan-50 text-cyan-600 border-cyan-100',
+  },
 ]
 
-function WhyUsStat({ icon: Icon, value, suffix, label, format }) {
-  const { ref, value: current } = useCountUp(value)
+const whyUs = [
+  { icon: Zap, title: 'Fast Delivery', desc: '48-hour sample delivery for most scraping and extraction tasks. Production pipelines in days, not weeks.' },
+  { icon: Shield, title: 'Secure Solutions', desc: 'Enterprise-grade security, NDA-ready, encrypted data transfer, and GDPR-compliant practices by default.' },
+  { icon: Code2, title: 'Custom Development', desc: 'Every solution is custom-built for your exact tech stack. No off-the-shelf tools that break at scale.' },
+  { icon: Users, title: 'Expert Engineers', desc: 'Senior engineers with deep expertise in Python, ML, cloud infra, and data systems.' },
+  { icon: LifeBuoy, title: 'Long-Term Support', desc: 'Ongoing maintenance, monitoring, and priority support plans for production systems.' },
+]
+
+const processSteps = [
+  { icon: Search, step: '01', title: 'Discovery', desc: 'We deep-dive into your data challenges, goals, and existing tech stack to scope the perfect solution.' },
+  { icon: Target, step: '02', title: 'Planning', desc: 'Detailed technical spec, timeline, and milestone plan. You approve before we write a single line of code.' },
+  { icon: Code2, step: '03', title: 'Development', desc: 'Agile sprints with weekly updates. Clean, documented code with full version control.' },
+  { icon: CheckCircle2, step: '04', title: 'Testing', desc: 'Rigorous QA — edge cases, load testing, accuracy benchmarks, and a free sample delivery.' },
+  { icon: Rocket, step: '05', title: 'Deployment', desc: 'Seamless deployment to your infrastructure or our managed cloud. Zero-downtime rollout.' },
+  { icon: LifeBuoy, step: '06', title: 'Support', desc: 'Dedicated support channel, monitoring alerts, and priority SLA for production systems.' },
+]
+
+const caseStudies = [
+  {
+    image: '/case-ecommerce.jpg',
+    tag: 'E-Commerce',
+    title: 'Real-Time Competitor Price Intelligence',
+    tech: ['Python', 'Playwright', 'PostgreSQL', 'FastAPI'],
+    outcome: '73% reduction in manual research time. $2.4M additional revenue from dynamic pricing.',
+  },
+  {
+    image: '/case-automation.jpg',
+    tag: 'AI Automation',
+    title: 'AI Document Processing Pipeline',
+    tech: ['OpenAI GPT-4', 'LangChain', 'OCR', 'Docker'],
+    outcome: '94% accuracy on invoice extraction. Processing 10,000+ documents per day automatically.',
+  },
+  {
+    image: '/case-pipeline.jpg',
+    tag: 'Data Engineering',
+    title: 'Multi-Source Market Data Pipeline',
+    tech: ['FastAPI', 'AWS', 'Selenium', 'PostgreSQL'],
+    outcome: 'Consolidated 15 data sources. 40% faster reporting cycle for executive dashboards.',
+  },
+]
+
+const techStack = [
+  { name: 'Python', color: '#3776AB' },
+  { name: 'FastAPI', color: '#009688' },
+  { name: 'Playwright', color: '#2EAD33' },
+  { name: 'Selenium', color: '#43B02A' },
+  { name: 'OpenAI', color: '#412991' },
+  { name: 'Claude', color: '#CC785C' },
+  { name: 'LangChain', color: '#1C3C3C' },
+  { name: 'PostgreSQL', color: '#336791' },
+  { name: 'Docker', color: '#2496ED' },
+  { name: 'AWS', color: '#FF9900' },
+  { name: 'Redis', color: '#DC382D' },
+  { name: 'Pandas', color: '#150458' },
+]
+
+const testimonials = [
+  {
+    photo: '/client1.jpg',
+    name: 'Marcus Reynolds',
+    title: 'CTO',
+    company: 'DataNova Inc.',
+    review: "FluxIQ Data transformed our data ops. What used to take our team 3 days now runs automatically overnight. Exceptional quality and communication throughout.",
+    stars: 5,
+  },
+  {
+    photo: '/client2.jpg',
+    name: 'Priya Sharma',
+    title: 'Head of Analytics',
+    company: 'TerraLogic',
+    review: "The AI document processing pipeline they built handles 10,000+ invoices daily with 94% accuracy. We've cut processing costs by 60%. Incredible work.",
+    stars: 5,
+  },
+  {
+    photo: '/client3.jpg',
+    name: 'James Tanaka',
+    title: 'Founder & CEO',
+    company: 'MarketEdge',
+    review: "FluxIQ Data delivered a competitor intelligence platform that directly informed our pricing strategy. ROI was visible within the first month.",
+    stars: 5,
+  },
+]
+
+const faqs = [
+  {
+    q: 'How quickly can you deliver a working sample?',
+    a: 'For most web scraping and data extraction tasks, we deliver a working sample within 24–48 hours. For complex AI automation pipelines, we typically scope and deliver a proof of concept within 3–5 business days.',
+  },
+  {
+    q: 'What technologies do you use?',
+    a: 'Our core stack includes Python, FastAPI, Playwright, Selenium, OpenAI, LangChain, PostgreSQL, Docker, and AWS. We choose the right tool for each job and document everything clearly.',
+  },
+  {
+    q: 'Do you sign NDAs before discussing project details?',
+    a: 'Absolutely. We sign NDAs before any detailed discussion. All client data and project information is kept strictly confidential.',
+  },
+  {
+    q: 'What industries do you serve?',
+    a: 'We work across e-commerce, fintech, legal, real estate, healthcare, market research, and SaaS. If your industry relies on data, we can help automate it.',
+  },
+  {
+    q: 'Do you offer ongoing maintenance and support?',
+    a: 'Yes. We offer monthly support plans with monitoring, updates, and priority response SLAs. Many clients stay with us long-term as their automation needs grow.',
+  },
+  {
+    q: 'How is pricing structured?',
+    a: 'We offer fixed-scope project pricing and monthly retainer plans. All quotes are transparent with no hidden fees. We always start with a free consultation.',
+  },
+]
+
+const stats = [
+  { value: 500, suffix: 'K+', label: 'API Calls Delivered' },
+  { value: 98, suffix: '%', label: 'Success Rate' },
+  { value: 120, suffix: '+', label: 'Projects Completed' },
+  { value: 48, suffix: 'h', label: 'Avg. First Delivery' },
+]
+
+const clientLogos = [
+  'TechVentures', 'DataNova', 'MarketEdge', 'CloudSift',
+  'TerraLogic', 'PivotAI', 'Nexus Corp', 'ScaleOps',
+]
+
+/* ─── FAQ Accordion ─────────────────────────────────────────────────────── */
+function FAQ({ items }) {
+  const [open, setOpen] = useState(null)
   return (
-    <div ref={ref} className="glass flex flex-col items-center gap-3 rounded-3xl p-8 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-600">
-        <Icon size={22} />
-      </div>
-      <p className="font-display text-3xl font-bold text-gradient sm:text-4xl">
-        {format ? format(current) : `${current}${suffix}`}
-      </p>
-      <p className="text-sm text-slate-600">{label}</p>
+    <div className="divide-y divide-slate-100">
+      {items.map((item, i) => (
+        <div key={i} className="py-5">
+          <button
+            onClick={() => setOpen(open === i ? null : i)}
+            className="flex w-full items-center justify-between text-left"
+            aria-expanded={open === i}
+          >
+            <span className="font-display text-base font-600 text-slate-900 font-semibold pr-4">{item.q}</span>
+            <span className="flex-shrink-0 flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-all">
+              {open === i ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            </span>
+          </button>
+          <AnimateHeight open={open === i}>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.a}</p>
+          </AnimateHeight>
+        </div>
+      ))}
     </div>
   )
 }
 
+function AnimateHeight({ open, children }) {
+  return (
+    <motion.div
+      initial={false}
+      animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+      transition={{ duration: 0.25, ease: 'easeInOut' }}
+      className="overflow-hidden"
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/* ─── Reveal wrapper ─────────────────────────────────────────────────── */
+function Reveal({ children, delay = 0, className = '' }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-60px' })
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 28 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/* ─── Main Page ──────────────────────────────────────────────────────── */
 export default function Home() {
   return (
     <>
       <SEO
-        title="AI & Data Automation Agency"
-        description="FluxIQ Data helps startups and enterprises automate data extraction, AI workflows, web scraping, API integration, and lead generation."
+        title="FluxIQ Data — AI Automation & Data Solutions Agency"
+        description="FluxIQ Data helps startups and enterprises automate data extraction, AI workflows, web scraping, API integration, and intelligent business automation."
         path="/"
       />
 
-      {/* HERO */}
-      <section className="relative flex min-h-screen items-center overflow-hidden pt-32 pb-20">
-        <AnimatedBackground variant="hero" />
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 text-center">
-          <motion.span
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-600"
-          >
-            AI &amp; Data Automation Agency
-          </motion.span>
+      {/* ══ HERO ══════════════════════════════════════════════════════════ */}
+      <section className="relative min-h-screen flex items-center overflow-hidden bg-white pt-24 pb-16">
+        {/* Subtle background grid */}
+        <div className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px)',
+            backgroundSize: '60px 60px',
+            maskImage: 'radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%)',
+          }}
+        />
+        {/* Blue glow accent */}
+        <div className="pointer-events-none absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-[0.06] blur-3xl" style={{ background: 'radial-gradient(circle, #2563eb, transparent)' }} />
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-7 font-display text-4xl font-bold leading-[1.1] text-slate-900 sm:text-5xl md:text-6xl lg:text-7xl"
-          >
-            Transforming Data Into
-            <br />
-            <span className="text-gradient">Intelligent Business Solutions</span>
-          </motion.h1>
+        <div className="relative mx-auto max-w-7xl px-6 w-full">
+          <div className="grid items-center gap-16 lg:grid-cols-2">
+            {/* Left content */}
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+              >
+                <span className="eyebrow">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-500" />
+                  AI Automation & Data Solutions
+                </span>
+              </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-7 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
-          >
-            We help startups and enterprises automate data extraction, AI
-            workflows, web scraping, API integration, lead generation, and
-            intelligent automation.
-          </motion.p>
+              <motion.h1
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="mt-8 font-display text-5xl font-bold leading-[1.1] text-slate-900 sm:text-6xl lg:text-7xl"
+              >
+                Transforming Data Into
+                <br />
+                <span className="text-gradient">Intelligent Business</span>
+                <br />
+                Outcomes
+              </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-10 flex flex-col gap-4 sm:flex-row"
-          >
-            <GradientButton to="/contact" icon={ArrowRight}>
-              Book Free Consultation
-            </GradientButton>
-            <GradientButton to="/services" variant="secondary">
-              View Services
-            </GradientButton>
-          </motion.div>
+              <motion.p
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+                className="mt-7 max-w-lg text-lg leading-relaxed text-slate-600"
+              >
+                We build AI automation, web scraping, data extraction, and API integration systems that give startups and enterprises a decisive competitive edge.
+              </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-xs uppercase tracking-widest text-slate-500"
-          >
-            <span>500K+ API Calls</span>
-            <span className="hidden h-1 w-1 rounded-full bg-slate-700 sm:block" />
-            <span>98% Success Rate</span>
-            <span className="hidden h-1 w-1 rounded-full bg-slate-700 sm:block" />
-            <span>Enterprise Grade Security</span>
-          </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.3 }}
+                className="mt-10 flex flex-wrap gap-4"
+              >
+                <Link to="/contact" className="btn-primary">
+                  Get Started Free <ArrowRight size={16} />
+                </Link>
+                <Link to="/projects" className="btn-secondary">
+                  View Case Studies
+                </Link>
+              </motion.div>
+
+              {/* Trust indicators */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+                className="mt-12 flex flex-wrap items-center gap-6"
+              >
+                {[
+                  '500K+ API Calls',
+                  '98% Success Rate',
+                  'NDA Ready',
+                  '48h Delivery',
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2 text-sm text-slate-500">
+                    <CheckCircle2 size={15} className="text-blue-500 flex-shrink-0" />
+                    {item}
+                  </div>
+                ))}
+              </motion.div>
+
+              {/* Client logos */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.7 }}
+                className="mt-10 pt-8 border-t border-slate-100"
+              >
+                <p className="text-xs font-medium uppercase tracking-widest text-slate-400 mb-5">Trusted By Teams At</p>
+                <div className="flex flex-wrap items-center gap-6">
+                  {clientLogos.slice(0, 5).map((name) => (
+                    <span key={name} className="text-sm font-semibold text-slate-400 hover:text-slate-600 transition-colors cursor-default">
+                      {name}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Right image */}
+            <motion.div
+              initial={{ opacity: 0, x: 40, scale: 0.96 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+              className="relative hidden lg:block"
+            >
+              <div className="relative overflow-hidden rounded-2xl shadow-2xl shadow-slate-200">
+                <img
+                  src="/hero-office.jpg"
+                  alt="FluxIQ Data team working on AI automation solutions"
+                  className="w-full h-[560px] object-cover"
+                />
+                {/* Floating stat card */}
+                <div className="absolute bottom-6 left-6 glass-card rounded-2xl px-5 py-4 shadow-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600">
+                      <Zap size={18} className="text-white" />
+                    </div>
+                    <div>
+                      <p className="font-display text-xl font-bold text-slate-900">48h</p>
+                      <p className="text-xs text-slate-500">Avg. First Delivery</p>
+                    </div>
+                  </div>
+                </div>
+                {/* Top-right badge */}
+                <div className="absolute top-6 right-6 glass-card rounded-xl px-4 py-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+                    <span className="text-xs font-semibold text-slate-700">98% Success Rate</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* TRUST BAR */}
-      <section className="relative px-6 pb-4">
-        <TrustBar />
+      {/* ══ STATS BAR ═════════════════════════════════════════════════════ */}
+      <section className="bg-slate-950 py-12">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+            {stats.map(({ value, suffix, label }) => (
+              <div key={label} className="text-center">
+                <Counter to={value} suffix={suffix} />
+                <p className="mt-2 text-sm text-slate-400">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* ABOUT PREVIEW */}
-      <section className="relative py-28">
+      {/* ══ SERVICES ══════════════════════════════════════════════════════ */}
+      <section id="services" className="section bg-white">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">What We Do</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              Services Built for Real<br />Business Outcomes
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
+              From raw web data to production-ready AI workflows, we cover the full automation pipeline.
+            </p>
+          </Reveal>
+
+          <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, i) => (
+              <Reveal key={service.title} delay={i * 0.08}>
+                <div className="card group h-full p-8">
+                  <div className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${service.color}`}>
+                    <service.icon size={22} />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-slate-900">{service.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{service.description}</p>
+                  <Link
+                    to="/services"
+                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:gap-2.5"
+                  >
+                    Learn More <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="mt-12 flex justify-center" delay={0.3}>
+            <Link to="/services" className="btn-secondary">
+              View All Services <ArrowRight size={16} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ══ WHY CHOOSE US ═════════════════════════════════════════════════ */}
+      <section className="section section-bg-soft">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid items-center gap-16 lg:grid-cols-2">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.7 }}
-            >
-              <span className="rounded-full glass px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-sky-600">
-                Who We Are
-              </span>
-              <h2 className="mt-6 font-display text-3xl font-semibold leading-tight text-slate-900 sm:text-4xl">
-                A specialist automation partner, not a generic agency
+            {/* Left: heading + checklist */}
+            <Reveal>
+              <span className="eyebrow">Why Choose Us</span>
+              <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+                Your trusted partner<br />for automation at scale
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-600">
-                FluxIQ Data designs and builds AI automation, web scraping,
-                data extraction, API integration, lead generation, OCR and PDF
-                extraction, data cleaning, and business automation systems
-                that plug directly into how your team already works.
+              <p className="mt-5 text-lg text-slate-600">
+                We don't just write scripts — we build reliable, maintainable automation systems that grow with your business.
               </p>
-              <div className="mt-8">
-                <GradientButton to="/about" variant="secondary" icon={ArrowRight}>
-                  More About Us
-                </GradientButton>
+              <div className="mt-10 flex flex-col gap-5">
+                {whyUs.map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="flex items-start gap-4">
+                    <div className="flex-shrink-0 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600">
+                      <Icon size={18} className="text-white" />
+                    </div>
+                    <div>
+                      <p className="font-display font-bold text-slate-900">{title}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-600">{desc}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.7 }}
-              className="grid grid-cols-2 gap-4"
-            >
-              {[
-                'AI Automation', 'Web Scraping', 'Data Extraction', 'API Integration',
-                'Lead Generation', 'OCR & PDF', 'Data Cleaning', 'Business Automation',
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="glass rounded-2xl px-5 py-6 text-center text-sm font-medium text-slate-900 transition hover:-translate-y-1 hover:border-sky-400/30"
-                >
-                  {item}
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES PREVIEW */}
-      <section className="relative py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading
-            eyebrow="What We Do"
-            title="Automation services built for real business outcomes"
-            description="From raw web data to production-ready AI workflows, we cover the full pipeline."
-          />
-          <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.slice(0, 6).map((s, i) => (
-              <ServiceCard key={s.title} {...s} index={i} />
-            ))}
-          </div>
-          <div className="mt-12 flex justify-center">
-            <GradientButton to="/services" variant="secondary" icon={ArrowRight}>
-              View All Services
-            </GradientButton>
-          </div>
-        </div>
-      </section>
-
-      {/* DATA INTELLIGENCE SOLUTIONS PREVIEW */}
-      <section className="relative py-28">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <SectionHeading
-            eyebrow="Data Intelligence Solutions"
-            title="Ongoing intelligence platforms, not just one-off scripts"
-            description="From competitor monitoring to government data to marketplace analytics, we build platforms that keep delivering fresh data every day."
-          />
-          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {dataSolutions.slice(0, 3).map((s) => (
-              <div key={s.title} className="glass flex h-full flex-col rounded-3xl p-7">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sky-600">
-                  <s.icon size={22} />
-                </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-slate-900">{s.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{s.tagline}</p>
+              <div className="mt-10">
+                <Link to="/contact" className="btn-primary">
+                  Start Your Project <ArrowRight size={16} />
+                </Link>
               </div>
-            ))}
-          </div>
-          <div className="mt-12 flex justify-center">
-            <GradientButton to="/services" variant="secondary" icon={ArrowRight}>
-              Explore All Solutions
-            </GradientButton>
-          </div>
+            </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.6 }}
-            className="mt-20"
-          >
-            <p className="mb-6 text-center text-xs text-slate-500">
-              Illustrative sample — shows the data format delivered to clients for each platform.
-            </p>
-            <ServiceDashboard items={dashboardSamples} />
-          </motion.div>
-        </div>
-      </section>
+            {/* Right: stats grid */}
+            <Reveal delay={0.2}>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { n: 120, s: '+', l: 'Projects Delivered', icon: Layers },
+                  { n: 98, s: '%', l: 'Client Satisfaction', icon: Star },
+                  { n: 48, s: 'h', l: 'Avg. First Delivery', icon: Clock },
+                  { n: 15, s: '+', l: 'Industries Served', icon: Globe },
+                ].map(({ n, s, l, icon: Icon }) => (
+                  <div key={l} className="card p-7 text-center">
+                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50">
+                      <Icon size={18} className="text-blue-600" />
+                    </div>
+                    <Counter to={n} suffix={s} />
+                    <p className="mt-2 text-sm text-slate-500">{l}</p>
+                  </div>
+                ))}
+              </div>
 
-      {/* COMPARISON TABLE */}
-      <section className="relative py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <SectionHeading
-            eyebrow="Why It's Different"
-            title="FluxIQ Data vs. the typical freelancer or agency"
-            description="Sample-first delivery, transparent scope, and direct communication, without the overhead of a bloated agency process."
-          />
-          <div className="mt-16">
-            <ComparisonTable />
-          </div>
-        </div>
-      </section>
-
-      {/* CASE STUDIES */}
-      <section className="relative py-28">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <SectionHeading
-            eyebrow="Case Studies"
-            title="Real problems, real automation outcomes"
-            description="A closer look at how FluxIQ Data engagements translate into measurable results."
-          />
-          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {caseStudies.map((study, i) => (
-              <CaseStudyCard key={study.client} study={study} index={i} />
-            ))}
+              <div className="mt-4 card p-7">
+                <div className="flex items-center gap-4">
+                  <div className="flex -space-x-3">
+                    {['/client1.jpg', '/client2.jpg', '/client3.jpg'].map((src, i) => (
+                      <img key={i} src={src} alt="" className="h-10 w-10 rounded-full border-2 border-white object-cover" />
+                    ))}
+                  </div>
+                  <div>
+                    <div className="flex gap-0.5">
+                      {[...Array(5)].map((_, i) => <Star key={i} size={13} className="fill-amber-400 text-amber-400" />)}
+                    </div>
+                    <p className="mt-0.5 text-sm text-slate-600"><strong className="text-slate-900">4.9/5</strong> from 80+ client reviews</p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="relative py-28">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto max-w-7xl px-6">
-          <SectionHeading
-            eyebrow="Why Choose Us"
-            title="Results our clients can measure"
-            description="Every engagement is built around speed, accuracy, and dependable delivery."
-          />
-          <div className="mt-16 grid grid-cols-2 gap-5 md:grid-cols-3">
-            {whyUs.map((item) => (
-              <WhyUsStat key={item.label} {...item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PROJECTS PREVIEW */}
-      <section className="relative py-28">
+      {/* ══ PROCESS ═══════════════════════════════════════════════════════ */}
+      <section className="section bg-white">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading
-            eyebrow="Our Work"
-            title="Projects that put automation into production"
-          />
-          <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.slice(0, 3).map((p, i) => (
-              <ProjectCard key={p.title} project={p} index={i} />
-            ))}
-          </div>
-          <div className="mt-12 flex justify-center">
-            <GradientButton to="/projects" variant="secondary" icon={ArrowRight}>
-              View All Projects
-            </GradientButton>
-          </div>
-        </div>
-      </section>
-
-      {/* TECH STACK MARQUEE */}
-      <section className="relative overflow-hidden py-20">
-        <SectionHeading eyebrow="Our Toolkit" title="Technology we build with every day" />
-        <div className="relative mt-14 flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <div className="flex animate-marquee">
-            {[...techStack, ...techStack].map((t, i) => (
-              <TechBadge key={`${t}-${i}`} name={t} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CLIENT LOGOS */}
-      <section className="relative overflow-hidden py-16">
-        <SectionHeading eyebrow="Who We Work With" title="Trusted by teams across industries" />
-        <div className="relative mt-14">
-          <ClientLogoMarquee />
-        </div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section className="relative py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading eyebrow="Testimonials" title="Trusted by teams who need it done right" />
-          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <TestimonialCard key={t.name} testimonial={t} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="relative py-28">
-        <div className="mx-auto max-w-4xl px-6">
-          <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
-          <div className="mt-16">
-            <FAQAccordion items={faqs} />
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="relative py-28">
-        <div className="mx-auto max-w-4xl px-6">
-          <div className="glass relative overflow-hidden rounded-[2.5rem] px-8 py-16 text-center sm:px-16">
-            <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-500/30 blur-3xl" />
-            <h2 className="relative font-display text-3xl font-semibold text-slate-900 sm:text-4xl">
-              Ready to automate the work slowing your team down?
+          <Reveal className="text-center">
+            <span className="eyebrow">Our Process</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              From Discovery to Deployment
             </h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-slate-600">
-              Book a free consultation and get a sample delivery before you commit to anything.
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
+              A transparent, milestone-driven process that keeps you in control at every step.
             </p>
-            <div className="relative mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <GradientButton to="/contact" icon={ArrowRight}>
-                Book Free Consultation
-              </GradientButton>
-              <GradientButton to="/projects" variant="secondary">
-                See Our Work
-              </GradientButton>
+          </Reveal>
+
+          <div className="mt-16 relative">
+            {/* Connector line */}
+            <div className="absolute left-6 top-8 bottom-8 w-px bg-gradient-to-b from-blue-200 via-blue-100 to-transparent hidden md:block" style={{ left: 'calc(50% - 0.5px)', top: '2rem', bottom: '2rem' }} />
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {processSteps.map((step, i) => (
+                <Reveal key={step.title} delay={i * 0.07}>
+                  <div className="process-step card group p-7">
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="process-dot">
+                        <step.icon size={20} />
+                      </div>
+                      <span className="font-display text-4xl font-extrabold text-slate-100 group-hover:text-blue-50 transition-colors">
+                        {step.step}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-slate-900">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.desc}</p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ══ CASE STUDIES ══════════════════════════════════════════════════ */}
+      <section className="section section-bg-soft">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">Case Studies</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              Real Problems.<br />Measurable Outcomes.
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
+              A closer look at how FluxIQ Data engagements translate into measurable business results.
+            </p>
+          </Reveal>
+
+          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {caseStudies.map((study, i) => (
+              <Reveal key={study.title} delay={i * 0.1}>
+                <div className="card group overflow-hidden">
+                  <div className="relative overflow-hidden h-52">
+                    <img
+                      src={study.image}
+                      alt={study.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                    <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700">
+                      {study.tag}
+                    </span>
+                  </div>
+                  <div className="p-7">
+                    <h3 className="font-display text-lg font-bold text-slate-900">{study.title}</h3>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {study.tech.map((t) => (
+                        <span key={t} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-4 rounded-xl bg-blue-50 border border-blue-100 p-4">
+                      <p className="text-sm font-medium text-blue-800">{study.outcome}</p>
+                    </div>
+                    <Link
+                      to="/projects"
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:gap-2.5"
+                    >
+                      Read More <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ TECH STACK ════════════════════════════════════════════════════ */}
+      <section className="section bg-white overflow-hidden">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">Technology Stack</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              Built With Best-in-Class Tools
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
+              Enterprise-proven technologies that power every solution we build.
+            </p>
+          </Reveal>
+
+          <div className="mt-14 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="flex animate-marquee">
+              {[...techStack, ...techStack].map((tech, i) => (
+                <div key={i} className="tech-badge flex-shrink-0">
+                  <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: tech.color }} />
+                  {tech.name}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ TESTIMONIALS ══════════════════════════════════════════════════ */}
+      <section className="section section-bg-soft">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">Testimonials</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              Trusted By Teams<br />Who Need It Done Right
+            </h2>
+          </Reveal>
+
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} delay={i * 0.1}>
+                <div className="card h-full p-8">
+                  <Quote size={32} className="text-blue-100 mb-4" />
+                  <div className="flex gap-0.5 mb-4">
+                    {[...Array(t.stars)].map((_, j) => (
+                      <Star key={j} size={14} className="fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                  <p className="text-slate-700 leading-relaxed text-sm">"{t.review}"</p>
+                  <div className="mt-7 flex items-center gap-3 border-t border-slate-100 pt-5">
+                    <img
+                      src={t.photo}
+                      alt={t.name}
+                      className="h-11 w-11 rounded-full object-cover border-2 border-slate-100"
+                    />
+                    <div>
+                      <p className="font-display font-bold text-slate-900 text-sm">{t.name}</p>
+                      <p className="text-xs text-slate-500">{t.title}, {t.company}</p>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══ FAQ ═══════════════════════════════════════════════════════════ */}
+      <section className="section bg-white">
+        <div className="mx-auto max-w-3xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">FAQ</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              Frequently Asked<br />Questions
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-slate-600">
+              Everything you need to know before we start working together.
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-12" delay={0.1}>
+            <FAQ items={faqs} />
+          </Reveal>
+
+          <Reveal className="mt-10 text-center" delay={0.2}>
+            <p className="text-slate-600 text-sm">
+              Still have questions?{' '}
+              <Link to="/contact" className="font-semibold text-blue-600 hover:underline">
+                Talk to our team →
+              </Link>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ══ CONTACT CTA ═══════════════════════════════════════════════════ */}
+      <section className="section bg-white">
+        <div className="mx-auto max-w-5xl px-6">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl bg-blue-600 px-10 py-20 text-center md:px-20">
+              {/* Subtle pattern overlay */}
+              <div className="pointer-events-none absolute inset-0 opacity-10"
+                style={{
+                  backgroundImage: 'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px)',
+                  backgroundSize: '40px 40px',
+                }}
+              />
+              <div className="pointer-events-none absolute -top-32 -right-32 h-80 w-80 rounded-full bg-white opacity-5 blur-2xl" />
+              <div className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-blue-400 opacity-20 blur-3xl" />
+
+              <div className="relative">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                  Free Consultation
+                </span>
+                <h2 className="mt-6 font-display text-4xl font-bold text-white sm:text-5xl">
+                  Let's Build Your Next<br />AI Solution
+                </h2>
+                <p className="mx-auto mt-5 max-w-xl text-lg text-blue-100">
+                  Tell us about your data challenge. Get a free consultation and sample delivery before you commit to anything.
+                </p>
+                <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 text-sm font-semibold text-blue-600 transition hover:bg-blue-50 shadow-lg"
+                  >
+                    Schedule a Free Consultation <ArrowRight size={16} />
+                  </Link>
+                  <Link
+                    to="/projects"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-8 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    View Our Work
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

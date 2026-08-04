@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 import ScrollProgressBar from './components/ScrollProgressBar'
 import BackToTop from './components/BackToTop'
 import Loader from './components/Loader'
+import WhatsAppButton from './components/WhatsAppButton'
 import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
@@ -24,12 +25,12 @@ function App() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1100)
+    const timer = setTimeout(() => setLoading(false), 1200)
     return () => clearTimeout(timer)
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-bg text-slate-900 selection:bg-sky-500/30">
+    <div className="relative min-h-screen bg-white text-slate-900 selection:bg-blue-100">
       <AnimatePresence>{loading && <Loader key="loader" />}</AnimatePresence>
       <ScrollProgressBar />
       <ScrollToTop />
@@ -45,6 +46,7 @@ function App() {
       </main>
       <Footer />
       <BackToTop />
+      <WhatsAppButton />
     </div>
   )
 }
