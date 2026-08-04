@@ -1,16 +1,11 @@
 {
   "version": 2,
-  "builds": [
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
     {
-      "src": "index.html",
-      "use": "@vercel/static"
+      "source": "/((?!api/.*|assets/.*|favicon.svg|robots.txt|sitemap.xml).*)",
+      "destination": "/index.html"
     }
-  ],
-  "routes": [
-    { "src": "/about", "dest": "/about.html" },
-    { "src": "/services", "dest": "/services.html" },
-    { "src": "/projects", "dest": "/projects.html" },
-    { "src": "/contact", "dest": "/contact.html" },
-    { "src": "/(.*)", "dest": "/$1" }
   ]
 }

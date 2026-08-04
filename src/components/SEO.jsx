@@ -10,7 +10,11 @@ export default function SEO({ title, description, path = '/', image }) {
       let el = document.querySelector(sel)
       if (!el) {
         el = document.createElement('meta')
-        prop ? el.setAttribute('property', name) : el.setAttribute('name', name)
+        if (prop) {
+          el.setAttribute('property', name)
+        } else {
+          el.setAttribute('name', name)
+        }
         document.head.appendChild(el)
       }
       el.setAttribute('content', content)

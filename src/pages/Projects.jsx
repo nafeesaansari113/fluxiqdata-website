@@ -74,7 +74,7 @@ export default function Projects() {
       <section className="section bg-white">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col gap-12">
-            {projects.map((project, i) => (
+            {projects.map((project) => (
               <Reveal key={project.title} delay={0.05}>
                 <div className="card overflow-hidden">
                   <div className="grid items-stretch lg:grid-cols-5">

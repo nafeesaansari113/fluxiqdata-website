@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
-import { ArrowRight, Star, CheckCircle2, Globe, Users, Zap, Shield } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Globe, Users, Zap, Shield } from 'lucide-react'
 import SEO from '../components/SEO'
 
 function Reveal({ children, delay = 0, className = '' }) {

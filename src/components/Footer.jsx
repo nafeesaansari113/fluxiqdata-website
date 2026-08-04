@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Twitter, Linkedin, Github, Mail, Phone, MapPin, ArrowRight } from 'lucide-react'
+import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react'
+import { FaGithub, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6'
 
 const footerLinks = {
   Company: [
@@ -25,9 +26,9 @@ const footerLinks = {
 }
 
 const socials = [
-  { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-  { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
-  { icon: Github, href: 'https://github.com', label: 'GitHub' },
+  { icon: FaLinkedinIn, href: 'https://linkedin.com', label: 'LinkedIn' },
+  { icon: FaXTwitter, href: 'https://twitter.com', label: 'Twitter' },
+  { icon: FaGithub, href: 'https://github.com', label: 'GitHub' },
 ]
 
 export default function Footer() {
@@ -92,7 +93,7 @@ export default function Footer() {
                   aria-label={label}
                   className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/50 transition hover:border-blue-500 hover:bg-blue-600 hover:text-white"
                 >
-                  <Icon size={16} />
+                  <Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>

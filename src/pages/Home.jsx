@@ -4,19 +4,12 @@ import { motion, useInView, animate } from 'framer-motion'
 import {
   ArrowRight, Bot, Globe, Database, Plug, ScanText, Settings,
   Zap, Shield, Code2, Users, LifeBuoy, CheckCircle2,
-  ChevronDown, ChevronUp, Star, Quote, Search, BarChart3,
+  ChevronDown, ChevronUp, Star, Quote, Search,
   Layers, Rocket, Clock, Target
 } from 'lucide-react'
 
 /* ─── SEO ─────────────────────────────────────────────────────────────── */
 import SEO from '../components/SEO'
-
-/* ─── Fade-in on scroll hook ────────────────────────────────────────────── */
-function useReveal(delay = 0) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-  return { ref, inView, delay }
-}
 
 /* ─── Animated Counter ───────────────────────────────────────────────────── */
 function Counter({ to, suffix = '', prefix = '' }) {
