@@ -1,21 +1,8 @@
-// Vercel serverless function: /api/contact
-// Runs server-side only \u2014 never shipped to the browser bundle.
-//
-// Security measures:
-// 1. Method + content-type lock-down
-// 2. Honeypot field check (rejects bots that fill every input)
-// 3. Basic per-IP rate limiting (in-memory, resets on cold start \u2014
-//    a lightweight first line of defense; for high-traffic sites pair
-//    this with Vercel's built-in Attack Challenge Mode / a proper
-//    rate-limit service like Upstash)
-// 4. Server-side input validation & length limits (never trust the client)
-// 5. The real form endpoint (Formspree URL) lives only in an environment
-//    variable on the server \u2014 it is never exposed in client-side code
+import nodemailer from 'nodemailer'
 
-const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000 // 1 hour
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000
 const RATE_LIMIT_MAX_REQUESTS = 5
 
-// Ephemeral in-memory store. Reset whenever the serverless instance recycles.
 const requestLog = new Map()
 
 function isRateLimited(ip) {
@@ -41,6 +28,73 @@ function clean(value, maxLength) {
   return String(value || '').trim().slice(0, maxLength)
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;')
+}
+
+function getSmtpConfig() {
+  const user = process.env.ZOHO_SMTP_USER
+  const pass = process.env.ZOHO_SMTP_PASS
+  const to = process.env.CONTACT_TO_EMAIL || user
+  const host = process.env.ZOHO_SMTP_HOST || 'smtp.zoho.in'
+  const port = Number(process.env.ZOHO_SMTP_PORT || 465)
+
+  if (!user || !pass || !to) return null
+
+  return {
+    user,
+    pass,
+    to,
+    host,
+    port,
+    secure: port === 465,
+  }
+}
+
+function buildEmail({ name, email, company, service, message }) {
+  const subject = `New FluxIQ Data inquiry from ${name}`
+  const rows = [
+    ['Name', name],
+    ['Email', email],
+    ['Company', company || 'Not provided'],
+    ['Service', service || 'Not selected'],
+  ]
+
+  const text = [
+    'New website contact form submission',
+    '',
+    ...rows.map(([label, value]) => `${label}: ${value}`),
+    '',
+    'Message:',
+    message,
+  ].join('\n')
+
+  const htmlRows = rows
+    .map(([label, value]) => `
+      <tr>
+        <td style="padding:8px 12px;border:1px solid #e2e8f0;font-weight:700;color:#0f172a;">${escapeHtml(label)}</td>
+        <td style="padding:8px 12px;border:1px solid #e2e8f0;color:#334155;">${escapeHtml(value)}</td>
+      </tr>
+    `)
+    .join('')
+
+  const html = `
+    <div style="font-family:Inter,Arial,sans-serif;line-height:1.6;color:#0f172a;">
+      <h2 style="margin:0 0 16px;">New FluxIQ Data inquiry</h2>
+      <table style="border-collapse:collapse;margin-bottom:18px;">${htmlRows}</table>
+      <p style="font-weight:700;margin:0 0 8px;">Message</p>
+      <div style="white-space:pre-wrap;border:1px solid #e2e8f0;border-radius:10px;padding:14px;background:#f8fafc;color:#334155;">${escapeHtml(message)}</div>
+    </div>
+  `
+
+  return { subject, text, html }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', 'https://fluxiqdata.com')
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
@@ -63,17 +117,21 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Too many requests. Please try again later.' })
   }
 
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {})
+  let body
+  try {
+    body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {})
+  } catch {
+    return res.status(400).json({ error: 'Invalid request body.' })
+  }
 
-  // Honeypot: a hidden field real users never fill in. Bots that
-  // auto-fill every field trip this and get silently rejected.
   if (clean(body.company_website, 200)) {
     return res.status(200).json({ ok: true })
   }
 
   const name = clean(body.name, 120)
   const email = clean(body.email, 180)
-  const service = clean(body.service, 120)
+  const company = clean(body.company, 180)
+  const service = clean(body.service, 180)
   const message = clean(body.message, 4000)
 
   if (!name || !email || !message) {
@@ -84,26 +142,37 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please provide a valid email address.' })
   }
 
-  const endpoint = process.env.FORMSPREE_ENDPOINT
-  if (!endpoint) {
-    console.error('FORMSPREE_ENDPOINT is not configured')
+  const smtp = getSmtpConfig()
+  if (!smtp) {
+    console.error('Zoho SMTP environment variables are not configured')
     return res.status(500).json({ error: 'Server is not configured to send messages yet.' })
   }
 
-  try {
-    const formspreeRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ name, email, service, message }),
-    })
+  const transporter = nodemailer.createTransport({
+    host: smtp.host,
+    port: smtp.port,
+    secure: smtp.secure,
+    auth: {
+      user: smtp.user,
+      pass: smtp.pass,
+    },
+  })
 
-    if (!formspreeRes.ok) {
-      return res.status(502).json({ error: 'Failed to deliver message. Please try again.' })
-    }
+  const emailContent = buildEmail({ name, email, company, service, message })
+
+  try {
+    await transporter.sendMail({
+      from: `"FluxIQ Data Website" <${smtp.user}>`,
+      to: smtp.to,
+      replyTo: email,
+      subject: emailContent.subject,
+      text: emailContent.text,
+      html: emailContent.html,
+    })
 
     return res.status(200).json({ ok: true })
   } catch (err) {
-    console.error('Contact form delivery error:', err)
-    return res.status(500).json({ error: 'Something went wrong. Please try again.' })
+    console.error('Zoho SMTP delivery error:', err)
+    return res.status(502).json({ error: 'Failed to deliver message. Please email us directly at hello@fluxiqdata.com.' })
   }
 }
