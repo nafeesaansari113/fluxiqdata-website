@@ -196,6 +196,87 @@ const clientLogos = [
   'TerraLogic', 'PivotAI', 'Nexus Corp', 'ScaleOps',
 ]
 
+const dataSources = [
+  ['E-commerce', 'Products', 'Prices', 'Reviews'],
+  ['LinkedIn', 'Profiles', 'Companies', 'Jobs'],
+  ['Events', 'Exhibitors', 'Sponsors', 'Speakers'],
+  ['Real Estate', 'Properties', 'Owners', 'Markets'],
+  ['Healthcare', 'Clinics', 'Physicians', 'Facilities'],
+  ['Supply Chain', 'Suppliers', 'Warehouses', 'Importers'],
+]
+
+const dashboardOutcomes = [
+  'Track competitor prices',
+  'Build verified B2B lead lists',
+  'Extract exhibitor data with firmographics',
+  'Enrich CRM records',
+  'Monitor hiring and market signals',
+  'Create AI-ready datasets',
+]
+
+function DataDashboardVisual() {
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-blue-100 bg-white p-5 shadow-2xl shadow-slate-200">
+      <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
+        </div>
+        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">Live data engine</span>
+      </div>
+
+      <div className="grid gap-4 pt-5 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="space-y-3">
+          {dataSources.map(([source, a, b, c]) => (
+            <div key={source} className="rounded-2xl border border-blue-100 bg-blue-50/60 p-3">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-bold text-slate-900">{source}</p>
+                <div className="flex gap-2">
+                  {[a, b, c].map((item) => (
+                    <span key={item} className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-500 shadow-sm">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-center">
+          <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-blue-600 text-white shadow-xl shadow-blue-200">
+            <Database size={26} />
+            <span className="mt-1 text-xs font-bold">FluxIQ</span>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {dashboardOutcomes.map((outcome) => (
+            <div key={outcome} className="flex items-center gap-3 rounded-2xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm">
+              <CheckCircle2 size={16} className="shrink-0" />
+              {outcome}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5 grid grid-cols-3 gap-3">
+        {[
+          ['300+', 'Firmographic fields'],
+          ['48h', 'Sample delivery'],
+          ['98%', 'Verified accuracy'],
+        ].map(([value, label]) => (
+          <div key={label} className="rounded-2xl bg-slate-950 px-4 py-4 text-center">
+            <p className="font-display text-2xl font-bold text-white">{value}</p>
+            <p className="mt-1 text-[11px] font-medium text-slate-400">{label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 /* ─── FAQ Accordion ─────────────────────────────────────────────────────── */
 function FAQ({ items }) {
   const [open, setOpen] = useState(null)
@@ -257,8 +338,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="FluxIQ Data — AI Automation & Data Solutions Agency"
-        description="FluxIQ Data helps startups and enterprises automate data extraction, AI workflows, web scraping, API integration, and intelligent business automation."
+        title="FluxIQ Data - Web Scraping, B2B Lead Data & Data Extraction Services"
+        description="FluxIQ Data provides web scraping, data extraction, B2B lead generation, exhibitor list scraping, CRM enrichment, firmographic data, AI-ready datasets, and automation pipelines."
         path="/"
       />
 
@@ -296,11 +377,11 @@ export default function Home() {
                 transition={{ duration: 0.7, delay: 0.1 }}
                 className="mt-8 font-display text-5xl font-bold leading-[1.1] text-slate-900 sm:text-6xl lg:text-7xl"
               >
-                Transforming Data Into
+                Get Web Scraped Data
                 <br />
-                <span className="text-gradient">Intelligent Business</span>
+                <span className="text-gradient">The Way You Need It</span>
                 <br />
-                Outcomes
+                Clean & Verified
               </motion.h1>
 
               <motion.p
@@ -309,7 +390,7 @@ export default function Home() {
                 transition={{ duration: 0.7, delay: 0.2 }}
                 className="mt-7 max-w-lg text-lg leading-relaxed text-slate-600"
               >
-                We build AI automation, web scraping, data extraction, and API integration systems that give startups and enterprises a decisive competitive edge.
+                We build verified B2B datasets, exhibitor lists with firmographic details, company databases, decision-maker contacts, CRM enrichment workflows, and AI-ready data pipelines.
               </motion.p>
 
               <motion.div
@@ -364,39 +445,14 @@ export default function Home() {
               </motion.div>
             </div>
 
-            {/* Right image */}
+            {/* Right dashboard visual */}
             <motion.div
               initial={{ opacity: 0, x: 40, scale: 0.96 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-              className="relative hidden lg:block"
+              className="relative"
             >
-              <div className="relative overflow-hidden rounded-2xl shadow-2xl shadow-slate-200">
-                <img
-                  src="/hero-office.jpg"
-                  alt="FluxIQ Data team working on AI automation solutions"
-                  className="w-full h-[560px] object-cover"
-                />
-                {/* Floating stat card */}
-                <div className="absolute bottom-6 left-6 glass-card rounded-2xl px-5 py-4 shadow-xl">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600">
-                      <Zap size={18} className="text-white" />
-                    </div>
-                    <div>
-                      <p className="font-display text-xl font-bold text-slate-900">48h</p>
-                      <p className="text-xs text-slate-500">Avg. First Delivery</p>
-                    </div>
-                  </div>
-                </div>
-                {/* Top-right badge */}
-                <div className="absolute top-6 right-6 glass-card rounded-xl px-4 py-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-xs font-semibold text-slate-700">98% Success Rate</span>
-                  </div>
-                </div>
-              </div>
+              <DataDashboardVisual />
             </motion.div>
           </div>
         </div>

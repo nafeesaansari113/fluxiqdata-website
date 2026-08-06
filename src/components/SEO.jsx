@@ -1,8 +1,25 @@
 import { useEffect } from 'react'
 
 const SITE = 'https://fluxiqdata.com'
+const DEFAULT_KEYWORDS = [
+  'web scraping services',
+  'data extraction services',
+  'B2B lead generation',
+  'exhibitor list scraping',
+  'firmographic enrichment',
+  'CRM data enrichment',
+  'LinkedIn lead research',
+  'market intelligence data',
+  'competitor price monitoring',
+  'PDF data extraction',
+  'OCR data extraction',
+  'AI-ready datasets',
+  'LLM dataset creation',
+  'decision-maker contacts',
+  'custom business datasets',
+].join(', ')
 
-export default function SEO({ title, description, path = '/', image }) {
+export default function SEO({ title, description, path = '/', image, keywords = DEFAULT_KEYWORDS }) {
   useEffect(() => {
     document.title = title
     const setMeta = (name, content, prop = false) => {
@@ -21,6 +38,7 @@ export default function SEO({ title, description, path = '/', image }) {
     }
 
     if (description) setMeta('description', description)
+    if (keywords) setMeta('keywords', keywords)
     setMeta('og:title', title, true)
     setMeta('og:description', description || '', true)
     setMeta('og:url', `${SITE}${path}`, true)
@@ -38,7 +56,7 @@ export default function SEO({ title, description, path = '/', image }) {
       document.head.appendChild(canonical)
     }
     canonical.setAttribute('href', `${SITE}${path}`)
-  }, [title, description, path, image])
+  }, [title, description, path, image, keywords])
 
   return null
 }

@@ -4,6 +4,7 @@ import { motion, useInView } from 'framer-motion'
 import { ArrowRight, Database, Filter, Search } from 'lucide-react'
 import SEO from '../components/SEO'
 import { industryServices } from '../data/industryServices'
+import { seoKeywords, serviceTaxonomy } from '../data/serviceTaxonomy'
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -38,7 +39,7 @@ export default function Services() {
     <>
       <SEO
         title="B2B Data Services - FluxIQ Data"
-        description="Industry-specific B2B datasets, decision-maker contacts, company intelligence, CRM enrichment, supplier intelligence, and event exhibitor data."
+        description="Web scraping, data extraction, B2B lead generation, exhibitor list scraping, CRM enrichment, firmographic enrichment, market intelligence, and AI-ready datasets."
         path="/services"
       />
 
@@ -139,6 +140,53 @@ export default function Services() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">Complete Service Catalog</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              Web scraping, lead data, enrichment, automation, and AI datasets
+            </h2>
+            <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">
+              Choose a specific data service, or ask us to combine collection, cleaning, enrichment, and delivery into one complete workflow.
+            </p>
+          </Reveal>
+
+          <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {serviceTaxonomy.map((group, index) => (
+              <Reveal key={group.title} delay={index * 0.04}>
+                <div className="card h-full p-7">
+                  <h3 className="font-display text-xl font-bold text-slate-900">{group.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{group.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {group.services.map((item) => (
+                      <Link
+                        key={item}
+                        to={`/contact?service=${encodeURIComponent(item)}`}
+                        className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-blue-600"
+                      >
+                        {item}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="mt-12 rounded-2xl border border-blue-100 bg-blue-50 p-6">
+            <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">SEO focus keywords</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {seoKeywords.map((keyword) => (
+                <span key={keyword} className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+                  {keyword}
+                </span>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
