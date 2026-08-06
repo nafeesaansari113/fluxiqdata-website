@@ -1,7 +1,9 @@
-import { useState, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
 import { Mail, Globe, Send, CheckCircle2, AlertCircle, Phone, MapPin, Clock } from 'lucide-react'
 import SEO from '../components/SEO'
+import { industryServices } from '../data/industryServices'
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -16,12 +18,41 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 const inputClass = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
 
+const serviceOptions = [
+  'Custom B2B Dataset',
+  'Lead Generation Data',
+  'Exhibitor / Event Data',
+  'CRM Data Enrichment',
+  'Supplier Intelligence',
+  'Healthcare Data',
+  'Insurance Data Enrichment',
+  'PE / VC Company Intelligence',
+  'AI Training / Structured Business Data',
+  ...industryServices.map((service) => service.title),
+  'Something else',
+]
+
 export default function Contact() {
+  const [searchParams] = useSearchParams()
   const [form, setForm] = useState({ name: '', email: '', company: '', service: '', message: '', company_website: '' })
   const [status, setStatus] = useState('idle')
   const [errorMsg, setErrorMsg] = useState('')
 
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+
+  useEffect(() => {
+    const service = searchParams.get('service')
+    const dataset = searchParams.get('dataset')
+    if (!service && !dataset) return
+
+    setForm((current) => ({
+      ...current,
+      service: service || current.service,
+      message: dataset
+        ? `I am interested in ${dataset} data. Please share available fields, sample, timeline, and pricing.`
+        : current.message,
+    }))
+  }, [searchParams])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -211,14 +242,9 @@ export default function Contact() {
                       </label>
                       <select id="service" name="service" value={form.service} onChange={handleChange} className={inputClass}>
                         <option value="">Select a service</option>
-                        <option>AI Automation</option>
-                        <option>Web Scraping</option>
-                        <option>Data Extraction</option>
-                        <option>API Integration</option>
-                        <option>OCR Solutions</option>
-                        <option>Business Automation</option>
-                        <option>Lead Generation</option>
-                        <option>Something else</option>
+                        {serviceOptions.map((option) => (
+                          <option key={option}>{option}</option>
+                        ))}
                       </select>
                     </div>
 

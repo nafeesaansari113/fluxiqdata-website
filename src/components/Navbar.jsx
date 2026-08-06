@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
-  { label: 'Solutions', to: '/services#solutions' },
+  { label: 'Data Solutions', to: '/services#industries' },
   { label: 'Case Studies', to: '/projects' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
@@ -54,7 +54,7 @@ export default function Navbar() {
               key={link.to}
               to={link.to}
               className={`text-sm font-medium transition-colors duration-200 ${
-                pathname === link.to
+                pathname === link.to || (link.to.startsWith('/services') && pathname.startsWith('/services'))
                   ? 'text-blue-600'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
@@ -100,7 +100,7 @@ export default function Navbar() {
                   key={link.to}
                   to={link.to}
                   className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
-                    pathname === link.to
+                    pathname === link.to || (link.to.startsWith('/services') && pathname.startsWith('/services'))
                       ? 'bg-blue-50 text-blue-600'
                       : 'text-slate-700 hover:bg-slate-50'
                   }`}
