@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
-import { Mail, Globe, Send, CheckCircle2, AlertCircle, Phone, MapPin, Clock } from 'lucide-react'
+import { Mail, Globe, Send, CheckCircle2, AlertCircle, MapPin, Clock } from 'lucide-react'
 import SEO from '../components/SEO'
 import { industryServices } from '../data/industryServices'
 
@@ -120,7 +120,6 @@ export default function Contact() {
                   <div className="mt-7 flex flex-col gap-5">
                     {[
                       { icon: Mail, label: 'Email', value: 'hello@fluxiqdata.com', href: 'mailto:hello@fluxiqdata.com' },
-                      { icon: Phone, label: 'Phone', value: '+1 (234) 567-890', href: 'tel:+1234567890' },
                       { icon: Globe, label: 'Website', value: 'fluxiqdata.com', href: 'https://fluxiqdata.com' },
                       { icon: MapPin, label: 'Location', value: 'Global · Remote-First', href: null },
                     ].map(({ icon: Icon, label, value, href }) => (

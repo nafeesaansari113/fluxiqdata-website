@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react'
+import { Mail, MapPin, ArrowRight } from 'lucide-react'
 import { FaGithub, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6'
 
 const footerLinks = {
@@ -73,10 +73,6 @@ export default function Footer() {
               <a href="mailto:hello@fluxiqdata.com" className="flex items-center gap-2.5 transition hover:text-white">
                 <Mail size={15} className="text-blue-400" />
                 hello@fluxiqdata.com
-              </a>
-              <a href="tel:+1234567890" className="flex items-center gap-2.5 transition hover:text-white">
-                <Phone size={15} className="text-blue-400" />
-                +1 (234) 567-890
               </a>
               <span className="flex items-center gap-2.5">
                 <MapPin size={15} className="text-blue-400" />

@@ -6,7 +6,6 @@ import Footer from './components/Footer'
 import ScrollProgressBar from './components/ScrollProgressBar'
 import BackToTop from './components/BackToTop'
 import Loader from './components/Loader'
-import WhatsAppButton from './components/WhatsAppButton'
 import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
@@ -54,7 +53,6 @@ function App() {
       </main>
       <Footer />
       <BackToTop />
-      <WhatsAppButton />
     </div>
   )
 }
