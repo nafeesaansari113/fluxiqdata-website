@@ -344,7 +344,7 @@ export default function Home() {
       />
 
       {/* ══ HERO ══════════════════════════════════════════════════════════ */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-white pt-24 pb-16">
+      <section className="theme-hero relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
         {/* Subtle background grid */}
         <div className="pointer-events-none absolute inset-0"
           style={{
@@ -353,9 +353,6 @@ export default function Home() {
             maskImage: 'radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%)',
           }}
         />
-        {/* Blue glow accent */}
-        <div className="pointer-events-none absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-[0.06] blur-3xl" style={{ background: 'radial-gradient(circle, #2563eb, transparent)' }} />
-
         <div className="relative mx-auto max-w-7xl px-6 w-full">
           <div className="grid items-center gap-16 lg:grid-cols-2">
             {/* Left content */}
@@ -375,7 +372,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
-                className="mt-8 font-display text-5xl font-bold leading-[1.1] text-slate-900 sm:text-6xl lg:text-7xl"
+                className="mt-8 font-display text-5xl font-bold leading-[1.1] text-white sm:text-6xl lg:text-7xl"
               >
                 Get Web Scraped Data
                 <br />
@@ -388,7 +385,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
-                className="mt-7 max-w-lg text-lg leading-relaxed text-slate-600"
+                className="mt-7 max-w-lg text-lg leading-relaxed text-blue-50"
               >
                 We build verified B2B datasets, exhibitor lists with firmographic details, company databases, decision-maker contacts, CRM enrichment workflows, and AI-ready data pipelines.
               </motion.p>
@@ -420,8 +417,8 @@ export default function Home() {
                   'NDA Ready',
                   '48h Delivery',
                 ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm text-slate-500">
-                    <CheckCircle2 size={15} className="text-blue-500 flex-shrink-0" />
+                  <div key={i} className="flex items-center gap-2 text-sm text-blue-50">
+                    <CheckCircle2 size={15} className="text-white flex-shrink-0" />
                     {item}
                   </div>
                 ))}
@@ -434,10 +431,10 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: 0.7 }}
                 className="mt-10 pt-8 border-t border-slate-100"
               >
-                <p className="text-xs font-medium uppercase tracking-widest text-slate-400 mb-5">Trusted By Teams At</p>
+                <p className="text-xs font-medium uppercase tracking-widest text-blue-100 mb-5">Trusted By Teams At</p>
                 <div className="flex flex-wrap items-center gap-6">
                   {clientLogos.slice(0, 5).map((name) => (
-                    <span key={name} className="text-sm font-semibold text-slate-400 hover:text-slate-600 transition-colors cursor-default">
+                    <span key={name} className="text-sm font-semibold text-white/70 hover:text-white transition-colors cursor-default">
                       {name}
                     </span>
                   ))}

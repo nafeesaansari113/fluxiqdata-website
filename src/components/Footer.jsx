@@ -33,7 +33,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-400">
+    <footer className="theme-footer text-slate-400">
       {/* Top CTA strip */}
       <div className="border-b border-slate-800 bg-blue-600">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
