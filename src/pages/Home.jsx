@@ -374,11 +374,11 @@ export default function Home() {
                 transition={{ duration: 0.7, delay: 0.1 }}
                 className="mt-8 font-display text-5xl font-bold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
               >
-                Get Web Scraped Data
+                B2B Data Intelligence
                 <br />
-                <span className="text-gradient">The Way You Need It</span>
+                <span className="text-gradient">Built for Sales</span>
                 <br />
-                Clean & Verified
+                Research & AI Teams
               </motion.h1>
 
               <motion.p
@@ -387,7 +387,7 @@ export default function Home() {
                 transition={{ duration: 0.7, delay: 0.2 }}
                 className="mt-7 max-w-lg text-lg leading-relaxed text-blue-50"
               >
-                We build verified B2B datasets, exhibitor lists with firmographic details, company databases, decision-maker contacts, CRM enrichment workflows, and AI-ready data pipelines.
+                Get clean company data, verified decision-maker contacts, exhibitor intelligence, CRM enrichment, and AI-ready datasets delivered in the format your team needs.
               </motion.p>
 
               <motion.div
@@ -451,7 +451,7 @@ export default function Home() {
             >
               <div className="relative mx-auto max-w-xl">
                 <img
-                  src="/monoline/img/home-office.png"
+                  src="/monoline-full/assets/img/home-office.png"
                   alt="FluxIQ Data web scraping and data automation workspace"
                   className="w-full drop-shadow-2xl"
                 />

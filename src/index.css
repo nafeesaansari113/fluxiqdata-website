@@ -193,8 +193,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .theme-hero {
   background:
-    linear-gradient(90deg, rgba(2, 6, 23, 0.84), rgba(13, 110, 253, 0.52)),
-    url('/monoline/bg/home-bg.jpg') center / cover no-repeat;
+    radial-gradient(circle at 78% 26%, rgba(14, 165, 233, 0.32), transparent 28%),
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.34), transparent 32%),
+    linear-gradient(135deg, #09111f 0%, #102a43 46%, #0f766e 100%);
 }
 
 .theme-hero h1,
@@ -218,6 +219,7 @@ h1, h2, h3, h4, h5, h6 {
 :root {
   --flux-blue: #2563eb;
   --flux-blue-dark: #0e5ca6;
+  --flux-teal: #14b8a6;
   --flux-ink: #1b2032;
 }
 
@@ -229,12 +231,14 @@ h1, h2, h3, h4, h5, h6 {
 .theme-hero {
   min-height: 760px;
   background:
-    linear-gradient(90deg, rgba(27, 32, 50, 0.88), rgba(37, 99, 235, 0.46)),
-    url('/monoline-full/assets/img/bg/home-bg.jpg') center / cover no-repeat;
+    linear-gradient(90deg, rgba(9, 17, 31, 0.96), rgba(16, 42, 67, 0.9)),
+    radial-gradient(circle at 80% 20%, rgba(20, 184, 166, 0.42), transparent 28%),
+    radial-gradient(circle at 55% 70%, rgba(59, 130, 246, 0.26), transparent 32%),
+    linear-gradient(135deg, #09111f 0%, #102a43 52%, #0f766e 100%);
 }
 
 .theme-hero .text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #68a7ff 42%, #2563eb 100%);
+  background: linear-gradient(135deg, #5eead4 0%, #93c5fd 48%, #ffffff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -249,8 +253,8 @@ header.fixed {
 .contact_btn,
 .subs_btn,
 .gallery-btn {
-  background: var(--flux-blue) !important;
-  border-color: var(--flux-blue) !important;
+  background: linear-gradient(135deg, var(--flux-blue), var(--flux-teal)) !important;
+  border-color: transparent !important;
   color: #ffffff !important;
 }
 
@@ -264,14 +268,14 @@ header.fixed {
 }
 
 .btn-secondary {
-  background: rgba(255,255,255,0.06);
-  border-color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(94, 234, 212, 0.65);
   color: #ffffff;
 }
 
 .btn-secondary:hover {
   background: #ffffff;
-  color: var(--flux-blue);
+  color: #0f766e;
 }
 
 .card,
