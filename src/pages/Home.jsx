@@ -354,7 +354,7 @@ export default function Home() {
           }}
         />
         <div className="relative mx-auto max-w-7xl px-6 w-full">
-          <div className="grid items-center gap-16 lg:grid-cols-2">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
             {/* Left content */}
             <div>
               <motion.div
@@ -372,7 +372,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
-                className="mt-8 font-display text-5xl font-bold leading-[1.1] text-white sm:text-6xl lg:text-7xl"
+                className="mt-8 font-display text-5xl font-bold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
               >
                 Get Web Scraped Data
                 <br />
@@ -449,13 +449,50 @@ export default function Home() {
               transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
               className="relative"
             >
-              <DataDashboardVisual />
+              <div className="relative mx-auto max-w-xl">
+                <img
+                  src="/monoline/img/home-office.png"
+                  alt="FluxIQ Data web scraping and data automation workspace"
+                  className="w-full drop-shadow-2xl"
+                />
+                <div className="absolute -bottom-4 left-4 right-4 rounded-lg border border-white/20 bg-white/95 p-4 shadow-2xl">
+                  <div className="grid grid-cols-3 gap-3 text-center">
+                    {[
+                      ['300+', 'Firmographic fields'],
+                      ['48h', 'Sample delivery'],
+                      ['98%', 'Verified data'],
+                    ].map(([value, label]) => (
+                      <div key={label}>
+                        <p className="font-display text-2xl font-bold text-blue-600">{value}</p>
+                        <p className="text-[11px] font-semibold text-slate-500">{label}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* ══ STATS BAR ═════════════════════════════════════════════════════ */}
+      <section className="section bg-white">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal className="text-center">
+            <span className="eyebrow">Data Engine</span>
+            <h2 className="mt-5 font-display text-4xl font-bold text-slate-900 sm:text-5xl">
+              From scattered sources to clean business data
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">
+              Web scraping, exhibitor extraction, CRM enrichment, and AI-ready datasets delivered in one structured workflow.
+            </p>
+          </Reveal>
+          <Reveal className="mt-12">
+            <DataDashboardVisual />
+          </Reveal>
+        </div>
+      </section>
+
       <section className="bg-slate-950 py-12">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
