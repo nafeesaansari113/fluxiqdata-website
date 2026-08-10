@@ -214,6 +214,104 @@ h1, h2, h3, h4, h5, h6 {
     url('/monoline/bg/footer.png') center / cover no-repeat;
 }
 
+/* Monoline full-theme conversion overrides */
+:root {
+  --flux-blue: #2563eb;
+  --flux-blue-dark: #0e5ca6;
+  --flux-ink: #1b2032;
+}
+
+.home_bg::before,
+.theme-hero::before {
+  background: linear-gradient(90deg, rgba(27, 32, 50, 0.88), rgba(14, 92, 166, 0.58));
+}
+
+.theme-hero {
+  min-height: 760px;
+  background:
+    linear-gradient(90deg, rgba(27, 32, 50, 0.88), rgba(37, 99, 235, 0.46)),
+    url('/monoline-full/assets/img/bg/home-bg.jpg') center / cover no-repeat;
+}
+
+.theme-hero .text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #68a7ff 42%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-navbar,
+header.fixed {
+  border-bottom: 1px solid rgba(37, 99, 235, 0.12);
+}
+
+.btn-primary,
+.contact_btn,
+.subs_btn,
+.gallery-btn {
+  background: var(--flux-blue) !important;
+  border-color: var(--flux-blue) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.contact_btn:hover,
+.subs_btn:hover,
+.gallery-btn:hover {
+  background: var(--flux-ink) !important;
+  border-color: var(--flux-ink) !important;
+  color: #ffffff !important;
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.75);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: #ffffff;
+  color: var(--flux-blue);
+}
+
+.card,
+.single_feature,
+.single_service {
+  border-radius: 0;
+  box-shadow: 0 10px 40px -10px rgba(0, 64, 128, 0.14);
+}
+
+.card:hover,
+.single_feature:hover,
+.single_service:hover {
+  box-shadow: 0 44px 70px rgba(0, 64, 128, 0.14);
+}
+
+.counter_feature,
+.bg-slate-950 {
+  background: var(--flux-blue-dark) !important;
+}
+
+.section-title span,
+.process-step:hover .process-dot,
+.process-dot:hover {
+  background: var(--flux-blue);
+}
+
+.eyebrow {
+  border-radius: 4px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@media (max-width: 991px) {
+  .theme-hero {
+    min-height: auto;
+  }
+}
+
 /* Process timeline dot */
 .process-dot {
   width: 48px;
