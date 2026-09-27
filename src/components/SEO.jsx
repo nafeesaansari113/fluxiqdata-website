@@ -1,48 +1,62 @@
-import { useEffect } from "react";
-import { SITE } from "../data/site";
-import { structuredData } from "../data/metadata";
-export default function SEO({ title, description, path, noindex }) {
+import { useEffect } from 'react'
+
+const SITE = 'https://fluxiqdata.com'
+const DEFAULT_KEYWORDS = [
+  'web scraping services',
+  'data extraction services',
+  'B2B lead generation',
+  'exhibitor list scraping',
+  'firmographic enrichment',
+  'CRM data enrichment',
+  'LinkedIn lead research',
+  'market intelligence data',
+  'competitor price monitoring',
+  'PDF data extraction',
+  'OCR data extraction',
+  'AI-ready datasets',
+  'LLM dataset creation',
+  'decision-maker contacts',
+  'custom business datasets',
+].join(', ')
+
+export default function SEO({ title, description, path = '/', image, keywords = DEFAULT_KEYWORDS }) {
   useEffect(() => {
-    document.title = title;
-    const set = (key, value, attribute = "name") => {
-      let el = document.head.querySelector(`meta[${attribute}="${key}"]`);
+    document.title = title
+    const setMeta = (name, content, prop = false) => {
+      const sel = prop ? `meta[property='${name}']` : `meta[name='${name}']`
+      let el = document.querySelector(sel)
       if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attribute, key);
-        document.head.appendChild(el);
+        el = document.createElement('meta')
+        if (prop) {
+          el.setAttribute('property', name)
+        } else {
+          el.setAttribute('name', name)
+        }
+        document.head.appendChild(el)
       }
-      el.content = value;
-    };
-    set("description", description);
-    set("robots", noindex ? "noindex,follow" : "index,follow");
-    for (const [key, value] of Object.entries({
-      "og:title": title,
-      "og:description": description,
-      "og:url": SITE + path,
-      "og:type": path.startsWith("/resources/") ? "article" : "website",
-      "og:site_name": "FluxIQ Data",
-      "og:image": SITE + "/social-card.png",
-    }))
-      set(key, value, "property");
-    set("twitter:card", "summary_large_image");
-    set("twitter:title", title);
-    set("twitter:description", description);
-    set("twitter:image", SITE + "/social-card.png");
-    let link = document.head.querySelector('link[rel="canonical"]');
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "canonical";
-      document.head.appendChild(link);
+      el.setAttribute('content', content)
     }
-    link.href = SITE + path;
-    let schema = document.getElementById("site-schema");
-    if (!schema) {
-      schema = document.createElement("script");
-      schema.id = "site-schema";
-      schema.type = "application/ld+json";
-      document.head.appendChild(schema);
+
+    if (description) setMeta('description', description)
+    if (keywords) setMeta('keywords', keywords)
+    setMeta('og:title', title, true)
+    setMeta('og:description', description || '', true)
+    setMeta('og:url', `${SITE}${path}`, true)
+    setMeta('og:type', 'website', true)
+    setMeta('og:site_name', 'FluxIQ Data', true)
+    if (image) setMeta('og:image', image, true)
+    setMeta('twitter:card', 'summary_large_image')
+    setMeta('twitter:title', title)
+    if (description) setMeta('twitter:description', description)
+
+    let canonical = document.querySelector("link[rel='canonical']")
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
     }
-    schema.textContent = JSON.stringify(structuredData(path));
-  }, [title, description, path, noindex]);
-  return null;
+    canonical.setAttribute('href', `${SITE}${path}`)
+  }, [title, description, path, image, keywords])
+
+  return null
 }

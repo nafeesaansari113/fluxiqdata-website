@@ -1,8 +1,7 @@
-node_modules/
-dist/
-.prerender/
-.env
-.env.*
-!.env.example
+node_modules
+dist
+dist-ssr
 *.local
-.vercel/
+.env
+.DS_Store
+npm-debug.log*
