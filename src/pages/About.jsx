@@ -87,8 +87,8 @@ export default function About() {
             <Reveal delay={0.15}>
               <div className="overflow-hidden rounded-2xl">
                 <img
-                  src="/hero-office.jpg"
-                  alt="FluxIQ Data team"
+                  src="/images/ai-analyst-collaboration.webp"
+                  alt="AI-generated illustration of analysts collaborating, not an actual team photograph"
                   className="w-full h-96 object-cover"
                 />
               </div>

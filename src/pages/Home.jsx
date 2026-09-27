@@ -93,21 +93,21 @@ const processSteps = [
 
 const caseStudies = [
   {
-    image: '/case-ecommerce.jpg',
+    image: '/images/ai-product-research.webp',
     tag: 'E-Commerce',
     title: 'Real-Time Competitor Price Intelligence',
     tech: ['Python', 'Playwright', 'PostgreSQL', 'FastAPI'],
     outcome: '73% reduction in manual research time. $2.4M additional revenue from dynamic pricing.',
   },
   {
-    image: '/case-automation.jpg',
+    image: '/images/ai-document-automation.webp',
     tag: 'AI Automation',
     title: 'AI Document Processing Pipeline',
     tech: ['OpenAI GPT-4', 'LangChain', 'OCR', 'Docker'],
     outcome: '94% accuracy on invoice extraction. Processing 10,000+ documents per day automatically.',
   },
   {
-    image: '/case-pipeline.jpg',
+    image: '/images/ai-crm-pipeline.webp',
     tag: 'Data Engineering',
     title: 'Multi-Source Market Data Pipeline',
     tech: ['FastAPI', 'AWS', 'Selenium', 'PostgreSQL'],
@@ -451,8 +451,8 @@ export default function Home() {
             >
               <div className="relative mx-auto max-w-xl">
                 <img
-                  src="/monoline-full/assets/img/home-office.png"
-                  alt="FluxIQ Data web scraping and data automation workspace"
+                  src="/images/ai-data-workspace.webp"
+                  alt="AI-generated illustration of a data research and automation workspace"
                   className="w-full drop-shadow-2xl"
                 />
                 <div className="absolute -bottom-4 left-4 right-4 rounded-lg border border-white/20 bg-white/95 p-4 shadow-2xl">
@@ -678,7 +678,7 @@ export default function Home() {
                   <div className="relative overflow-hidden h-52">
                     <img
                       src={study.image}
-                      alt={study.title}
+                      alt={`AI-generated illustration: ${study.title}`}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
