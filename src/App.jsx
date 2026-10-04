@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollProgressBar from './components/ScrollProgressBar'
 import BackToTop from './components/BackToTop'
-import Loader from './components/Loader'
 import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
@@ -28,20 +26,12 @@ function ScrollToTop() {
 }
 
 function App() {
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1200)
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
     <div className="relative min-h-screen bg-white text-slate-900 selection:bg-blue-100">
-      <AnimatePresence>{loading && <Loader key="loader" />}</AnimatePresence>
       <ScrollProgressBar />
       <ScrollToTop />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -58,3 +48,4 @@ function App() {
 }
 
 export default App
+
