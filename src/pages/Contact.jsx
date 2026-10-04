@@ -38,19 +38,22 @@ export default function Contact() {
   const [status, setStatus] = useState('idle')
   const [errorMsg, setErrorMsg] = useState('')
 
+  const availableOptions = form.service && !serviceOptions.includes(form.service) ? [form.service, ...serviceOptions] : serviceOptions
+
   const handleChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
   useEffect(() => {
     const service = searchParams.get('service')
     const dataset = searchParams.get('dataset')
-    if (!service && !dataset) return
+    const market = searchParams.get('market')
+    if (!service && !dataset && !market) return
 
     setForm((current) => ({
       ...current,
       service: service || current.service,
       message: dataset
         ? `I am interested in ${dataset} data. Please share available fields, sample, timeline, and pricing.`
-        : current.message,
+        : market ? `My target industry or market is ${market}. Please share the available options, sample, timeline, and pricing.` : current.message,
     }))
   }, [searchParams])
 
@@ -241,7 +244,7 @@ export default function Contact() {
                       </label>
                       <select id="service" name="service" value={form.service} onChange={handleChange} className={inputClass}>
                         <option value="">Select a service</option>
-                        {serviceOptions.map((option) => (
+                        {availableOptions.map((option) => (
                           <option key={option}>{option}</option>
                         ))}
                       </select>
@@ -284,3 +287,4 @@ export default function Contact() {
     </>
   )
 }
+
